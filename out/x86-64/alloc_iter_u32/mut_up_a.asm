@@ -48,7 +48,7 @@ inspect_asm::alloc_iter_u32::mut_up_a:
 	mov esi, 4
 	mov r14, rdi
 	mov r15, rdx
-	call qword ptr [rip + <bump_scope::bump_imp::BumpImp<0xaf940000000000000000000000000000, alloc::alloc::Global, false>>::prepare_allocation_range_in_another_chunk::<!>@GOTPCREL]
+	call qword ptr [rip + <bump_scope_core::raw_bump::RawBump<0xaf940000000000000000000000000000, alloc::alloc::Global>>::prepare_allocation_range_in_another_chunk::<!>@GOTPCREL]
 	mov rdi, r14
 	mov rsi, r12
 	mov r14, rax

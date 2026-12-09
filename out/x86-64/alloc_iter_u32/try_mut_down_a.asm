@@ -99,7 +99,7 @@ inspect_asm::alloc_iter_u32::try_mut_down_a:
 	mov esi, 4
 	mov rdi, r12
 	mov rdx, rcx
-	call qword ptr [rip + <bump_scope::bump_imp::BumpImp<0xa7940000000000000000000000000000, alloc::alloc::Global, false>>::prepare_allocation_range_in_another_chunk::<core::alloc::AllocError>@GOTPCREL]
+	call qword ptr [rip + <bump_scope_core::raw_bump::RawBump<0xa7940000000000000000000000000000, alloc::alloc::Global>>::prepare_allocation_range_in_another_chunk::<core::alloc::AllocError>@GOTPCREL]
 	test rax, rax
 	je .LBB0_8
 	mov rsi, rdx

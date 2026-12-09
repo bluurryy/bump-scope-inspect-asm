@@ -26,7 +26,15 @@ dependencies = [
 [[package]]
 name = "bump-scope"
 version = "3.0.0-dev"
-source = "git+https://github.com/bluurryy/bump-scope?rev=934cc9501539243f9b4c0891d758dbd5dbe43fc0#934cc9501539243f9b4c0891d758dbd5dbe43fc0"
+source = "git+https://github.com/bluurryy/bump-scope?rev=45b4d32adb37147fba02b23796a266addcdc2dee#45b4d32adb37147fba02b23796a266addcdc2dee"
+dependencies = [
+ "bump-scope-core",
+]
+
+[[package]]
+name = "bump-scope-core"
+version = "0.0.0"
+source = "git+https://github.com/bluurryy/bump-scope?rev=45b4d32adb37147fba02b23796a266addcdc2dee#45b4d32adb37147fba02b23796a266addcdc2dee"
 
 [[package]]
 name = "bumpalo"

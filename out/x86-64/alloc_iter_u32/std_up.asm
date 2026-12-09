@@ -77,7 +77,7 @@ inspect_asm::alloc_iter_u32::std_up:
 	mov rcx, r14
 	mov r9, r12
 	mov r13, rdx
-	call qword ptr [rip + bump_scope::allocator_impl::shrink::shrink_unfit::<0x8f940000000000000000000000000000, alloc::alloc::Global, false>@GOTPCREL]
+	call qword ptr [rip + bump_scope_core::allocator_impl::shrink::shrink_unfit::<0x8f940000000000000000000000000000, alloc::alloc::Global>@GOTPCREL]
 	mov rdx, r13
 	test rax, rax
 	jne .LBB0_3

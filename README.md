@@ -25,7 +25,7 @@ with
 
 Install 
 - just <!-- just version start -->1.59.0<!-- just version end -->
-- nushell <!-- nu version start -->0.116.1<!-- nu version end -->
+- nushell <!-- nu version start -->0.117.0<!-- nu version end -->
 - cargo-show-asm <!-- cargo-show-asm version start -->0.2.63<!-- cargo-show-asm version end -->
 
 Run
