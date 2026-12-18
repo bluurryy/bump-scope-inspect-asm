@@ -1,6 +1,6 @@
 inspect_asm::alloc_overaligned_but_size_matches::down:
 	push rbx
-	mov rcx, qword ptr [rdi]
+	mov rcx, qword ptr [rdi + 32]
 	mov rax, qword ptr [rcx]
 	add rax, -4
 	cmp rax, qword ptr [rcx + 8]
@@ -11,7 +11,7 @@ inspect_asm::alloc_overaligned_but_size_matches::down:
 	ret
 .LBB0_0:
 	mov ebx, esi
-	call qword ptr [rip + <bump_scope_core::raw_bump::RawBump<0xa7940000000000000000000000000000, alloc::alloc::Global>>::alloc_sized_in_another_chunk::<!, core::mem::maybe_uninit::MaybeUninit<[u8; 4]>>@GOTPCREL]
+	call qword ptr [rip + <bump_scope::bump::Bump<0xa6500000000000000000000000000000>>::alloc_sized_in_another_chunk::<!, core::mem::maybe_uninit::MaybeUninit<[u8; 4]>>@GOTPCREL]
 	mov esi, ebx
 	mov dword ptr [rax], esi
 	pop rbx

@@ -25,7 +25,7 @@ inspect_asm::alloc_fmt::try_down:
 	je .LBB0_0
 	mov rcx, qword ptr [rsp + 8]
 	mov rdx, qword ptr [rsp + 16]
-	mov rdx, qword ptr [rdx]
+	mov rdx, qword ptr [rdx + 32]
 	cmp rcx, qword ptr [rdx]
 	jne .LBB0_0
 	add rax, rcx
@@ -40,7 +40,7 @@ inspect_asm::alloc_fmt::try_down:
 	cmp rdx, rcx
 	jae .LBB0_2
 	mov rsi, qword ptr [rsp + 16]
-	mov r15, qword ptr [rsi]
+	mov r15, qword ptr [rsi + 32]
 	cmp rax, qword ptr [r15]
 	jne .LBB0_2
 	add rcx, rax
@@ -65,7 +65,7 @@ inspect_asm::alloc_fmt::try_down:
 	je .LBB0_3
 	mov rdx, qword ptr [rsp + 8]
 	mov rsi, qword ptr [rsp + 16]
-	mov rsi, qword ptr [rsi]
+	mov rsi, qword ptr [rsi + 32]
 	cmp rdx, qword ptr [rsi]
 	jne .LBB0_3
 	add rcx, rdx

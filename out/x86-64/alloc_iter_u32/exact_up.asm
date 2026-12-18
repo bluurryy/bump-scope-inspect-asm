@@ -3,7 +3,7 @@ inspect_asm::alloc_iter_u32::exact_up:
 	push r14
 	push rbx
 	lea rbx, [4*rdx]
-	mov rax, qword ptr [rdi]
+	mov rax, qword ptr [rdi + 32]
 	mov r14, qword ptr [rax]
 	mov rcx, qword ptr [rax + 8]
 	add r14, 3
@@ -31,7 +31,7 @@ inspect_asm::alloc_iter_u32::exact_up:
 	mov r14, rsi
 	mov rsi, rdx
 	mov r15, rdx
-	call qword ptr [rip + <bump_scope_core::raw_bump::RawBump<0x8f940000000000000000000000000000, alloc::alloc::Global>>::alloc_slice_in_another_chunk::<!, core::mem::maybe_uninit::MaybeUninit<u32>>@GOTPCREL]
+	call qword ptr [rip + <bump_scope::bump::Bump<0x8e500000000000000000000000000000>>::alloc_slice_in_another_chunk::<!, core::mem::maybe_uninit::MaybeUninit<u32>>@GOTPCREL]
 	mov rsi, r14
 	mov rdx, r15
 	mov r14, rax

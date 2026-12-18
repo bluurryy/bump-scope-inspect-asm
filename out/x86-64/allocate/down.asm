@@ -1,5 +1,5 @@
 inspect_asm::allocate::down:
-	mov rcx, qword ptr [rdi]
+	mov rcx, qword ptr [rdi + 32]
 	mov rax, qword ptr [rcx]
 	xor r8d, r8d
 	sub rax, rdx
@@ -14,7 +14,7 @@ inspect_asm::allocate::down:
 .LBB0_0:
 	push rbx
 	mov rbx, rdx
-	call qword ptr [rip + <bump_scope_core::raw_bump::RawBump<0x87940000000000000000000000000000, alloc::alloc::Global>>::alloc_in_another_chunk::<core::alloc::AllocError>@GOTPCREL]
+	call qword ptr [rip + <bump_scope::bump::Bump<0x86500000000000000000000000000000>>::alloc_in_another_chunk::<core::alloc::AllocError>@GOTPCREL]
 	mov rdx, rbx
 	pop rbx
 	ret

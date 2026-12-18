@@ -10,7 +10,7 @@ inspect_asm::alloc_try_big_ok::up:
 	sub rsp, 2048
 	mov r14, rsi
 	mov rbx, rdi
-	mov r15, qword ptr [rsi]
+	mov r15, qword ptr [rsi + 32]
 	mov rax, qword ptr [r15]
 	mov qword ptr [rsp + 496], rax
 	lea r12, [rax - 1]
@@ -24,7 +24,7 @@ inspect_asm::alloc_try_big_ok::up:
 	add r12, 512
 	mov qword ptr [r15], rax
 .LBB0_0:
-	mov rax, qword ptr [r14]
+	mov rax, qword ptr [r14 + 32]
 	mov rax, qword ptr [rax]
 	mov qword ptr [rsp + 504], rax
 	lea r13, [rsp + 512]
@@ -37,17 +37,17 @@ inspect_asm::alloc_try_big_ok::up:
 	cmp dword ptr [r12], 1
 	jne .LBB0_2
 	mov r12d, dword ptr [r12 + 4]
-	mov rax, qword ptr [r14]
+	mov rax, qword ptr [r14 + 32]
 	mov rcx, qword ptr [rsp + 504]
 	cmp rcx, qword ptr [rax]
 	jne .LBB0_1
-	cmp r15, qword ptr [rip + bump_scope_core::chunk_types::dummy_chunk::CONST_CONSTRUCTED_UPWARDS@GOTPCREL]
+	cmp r15, qword ptr [rip + bump_scope::chunk_types::dummy_chunk::CONST_CONSTRUCTED_UPWARDS@GOTPCREL]
 	je .LBB0_5
-	cmp r15, qword ptr [rip + bump_scope_core::chunk_types::dummy_chunk::CLAIMED_UPWARDS@GOTPCREL]
+	cmp r15, qword ptr [rip + bump_scope::chunk_types::dummy_chunk::CLAIMED_UPWARDS@GOTPCREL]
 	je .LBB0_5
 	mov rax, qword ptr [rsp + 496]
 	mov qword ptr [r15], rax
-	mov qword ptr [r14], r15
+	mov qword ptr [r14 + 32], r15
 .LBB0_1:
 	mov dword ptr [rbx + 4], r12d
 	mov eax, 1
@@ -70,12 +70,12 @@ inspect_asm::alloc_try_big_ok::up:
 .LBB0_4:
 	mov rdi, r14
 	mov r12, rdx
-	call qword ptr [rip + <bump_scope_core::raw_bump::RawBump<0x8f940000000000000000000000000000, alloc::alloc::Global>>::alloc_sized_in_another_chunk::<!, core::mem::maybe_uninit::MaybeUninit<core::result::Result<inspect_asm::big, u32>>>@GOTPCREL]
+	call qword ptr [rip + <bump_scope::bump::Bump<0x8e500000000000000000000000000000>>::alloc_sized_in_another_chunk::<!, core::result::Result<inspect_asm::big, u32>>@GOTPCREL]
 	mov rdx, r12
 	mov r12, rax
 	jmp .LBB0_0
 .LBB0_5:
 	mov rdi, r14
 	mov rsi, r15
-	call qword ptr [rip + <bump_scope_core::raw_bump::RawBump<0x8f940000000000000000000000000000, alloc::alloc::Global>>::reset_to_dummy_checkpoint@GOTPCREL]
+	call qword ptr [rip + <bump_scope::bump::Bump<0x8e500000000000000000000000000000>>::reset_to_dummy_checkpoint@GOTPCREL]
 	jmp .LBB0_1

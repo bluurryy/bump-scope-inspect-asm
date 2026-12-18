@@ -27,7 +27,7 @@ inspect_asm::alloc_fmt::down_a:
 	cmp rdx, rcx
 	jae .LBB0_2
 	mov rsi, qword ptr [rsp + 24]
-	mov r15, qword ptr [rsi]
+	mov r15, qword ptr [rsi + 32]
 	cmp rax, qword ptr [r15]
 	je .LBB0_0
 	xor ebx, ebx
@@ -64,7 +64,7 @@ inspect_asm::alloc_fmt::down_a:
 	je .LBB0_4
 	mov rsi, qword ptr [rsp + 16]
 	mov rdx, qword ptr [rsp + 24]
-	mov rdx, qword ptr [rdx]
+	mov rdx, qword ptr [rdx + 32]
 	cmp rsi, qword ptr [rdx]
 	jne .LBB0_4
 	add rcx, rsi

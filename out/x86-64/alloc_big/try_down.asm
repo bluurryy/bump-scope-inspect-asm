@@ -1,7 +1,7 @@
 inspect_asm::alloc_big::try_down:
 	push rbx
 	mov rax, rdi
-	mov rcx, qword ptr [rdi]
+	mov rcx, qword ptr [rdi + 32]
 	mov rdx, qword ptr [rcx]
 	xor edi, edi
 	sub rdx, 512
@@ -17,7 +17,7 @@ inspect_asm::alloc_big::try_down:
 .LBB0_1:
 	mov rdi, rax
 	mov rbx, rsi
-	call qword ptr [rip + <bump_scope_core::raw_bump::RawBump<0x87940000000000000000000000000000, alloc::alloc::Global>>::alloc_sized_in_another_chunk::<core::alloc::AllocError, core::mem::maybe_uninit::MaybeUninit<inspect_asm::big>>@GOTPCREL]
+	call qword ptr [rip + <bump_scope::bump::Bump<0x86500000000000000000000000000000>>::alloc_sized_in_another_chunk::<core::alloc::AllocError, core::mem::maybe_uninit::MaybeUninit<inspect_asm::big>>@GOTPCREL]
 	mov rsi, rbx
 	mov rdi, rax
 	test rax, rax

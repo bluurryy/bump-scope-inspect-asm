@@ -19,7 +19,7 @@ inspect_asm::alloc_iter_u32::std_down:
 	shl rbx, 2
 	mov r14d, 4
 .LBB0_0:
-	mov rcx, qword ptr [r15]
+	mov rcx, qword ptr [r15 + 32]
 	mov eax, 4
 	cmp r14, qword ptr [rcx]
 	jne .LBB0_2
@@ -44,7 +44,7 @@ inspect_asm::alloc_iter_u32::std_down:
 	lea rdi, [rsp + 8]
 	xor esi, esi
 	mov r15, rdx
-	call <alloc::raw_vec::RawVecInner<_>>::reserve::do_reserve_and_handle::<&mut bump_scope::bump::Bump<0x87940000000000000000000000000000>>
+	call <alloc::raw_vec::RawVecInner<_>>::reserve::do_reserve_and_handle::<&mut bump_scope::bump::Bump<0x86500000000000000000000000000000>>
 	mov r14, qword ptr [rsp + 16]
 	mov r12, qword ptr [rsp + 32]
 	lea rdi, [r14 + 4*r12]
@@ -63,7 +63,7 @@ inspect_asm::alloc_iter_u32::std_down:
 	lea r12, [4*rdx]
 	test r14b, 3
 	jne .LBB0_8
-	mov rax, qword ptr [r15]
+	mov rax, qword ptr [r15 + 32]
 	cmp r14, qword ptr [rax]
 	je .LBB0_6
 .LBB0_5:
@@ -79,7 +79,7 @@ inspect_asm::alloc_iter_u32::std_down:
 	mov rsi, r14
 	mov rdx, r12
 	call qword ptr [rip + memmove@GOTPCREL]
-	mov rcx, qword ptr [r15]
+	mov rcx, qword ptr [r15 + 32]
 	mov rax, r13
 	mov qword ptr [rcx], r13
 	test rax, rax
@@ -97,12 +97,12 @@ inspect_asm::alloc_iter_u32::std_down:
 	mov rsi, r14
 	mov rcx, rbx
 	mov r9, r12
-	call qword ptr [rip + bump_scope_core::allocator_impl::shrink::shrink_unfit::<0x87940000000000000000000000000000, alloc::alloc::Global>@GOTPCREL]
+	call qword ptr [rip + bump_scope::allocator_impl::shrink::shrink_unfit::<0x86500000000000000000000000000000, alloc::alloc::Global>@GOTPCREL]
 	test rax, rax
 	mov rdx, rbp
 	jne .LBB0_3
 	jmp .LBB0_7
-	mov rcx, qword ptr [r15]
+	mov rcx, qword ptr [r15 + 32]
 	cmp r14, qword ptr [rcx]
 	jne .LBB0_10
 	add rbx, r14
@@ -112,7 +112,7 @@ inspect_asm::alloc_iter_u32::std_down:
 	je .LBB0_10
 	mov rsi, qword ptr [rsp + 16]
 	mov rcx, qword ptr [rsp + 24]
-	mov rcx, qword ptr [rcx]
+	mov rcx, qword ptr [rcx + 32]
 	cmp rsi, qword ptr [rcx]
 	jne .LBB0_10
 	lea rbx, [rsi + 4*rdx]

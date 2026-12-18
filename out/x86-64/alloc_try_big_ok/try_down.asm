@@ -9,7 +9,7 @@ inspect_asm::alloc_try_big_ok::try_down:
 	and rsp, -512
 	sub rsp, 2048
 	mov r15, rsi
-	mov r12, qword ptr [rsi]
+	mov r12, qword ptr [rsi + 32]
 	mov r13, qword ptr [r12]
 	xor r14d, r14d
 	mov rax, r13
@@ -32,17 +32,17 @@ inspect_asm::alloc_try_big_ok::try_down:
 	cmp dword ptr [r14], 1
 	jne .LBB0_2
 	mov ecx, dword ptr [r14 + 4]
-	mov rax, qword ptr [r15]
+	mov rax, qword ptr [r15 + 32]
 	mov r13d, 1
 	cmp r14, qword ptr [rax]
 	jne .LBB0_1
-	cmp r12, qword ptr [rip + bump_scope_core::chunk_types::dummy_chunk::CONST_CONSTRUCTED_DOWNWARDS@GOTPCREL]
+	cmp r12, qword ptr [rip + bump_scope::chunk_types::dummy_chunk::CONST_CONSTRUCTED_DOWNWARDS@GOTPCREL]
 	je .LBB0_6
-	cmp r12, qword ptr [rip + bump_scope_core::chunk_types::dummy_chunk::CLAIMED_DOWNWARDS@GOTPCREL]
+	cmp r12, qword ptr [rip + bump_scope::chunk_types::dummy_chunk::CLAIMED_DOWNWARDS@GOTPCREL]
 	je .LBB0_6
 	mov rax, qword ptr [rsp + 504]
 	mov qword ptr [r12], rax
-	mov qword ptr [r15], r12
+	mov qword ptr [r15 + 32], r12
 .LBB0_1:
 	xor r14d, r14d
 	jmp .LBB0_3
@@ -66,7 +66,7 @@ inspect_asm::alloc_try_big_ok::try_down:
 .LBB0_5:
 	mov rdi, r15
 	mov r14, rdx
-	call qword ptr [rip + <bump_scope_core::raw_bump::RawBump<0x87940000000000000000000000000000, alloc::alloc::Global>>::alloc_sized_in_another_chunk::<core::alloc::AllocError, core::mem::maybe_uninit::MaybeUninit<core::result::Result<inspect_asm::big, u32>>>@GOTPCREL]
+	call qword ptr [rip + <bump_scope::bump::Bump<0x86500000000000000000000000000000>>::alloc_sized_in_another_chunk::<core::alloc::AllocError, core::result::Result<inspect_asm::big, u32>>@GOTPCREL]
 	mov rdx, r14
 	mov r14, rax
 	test rax, rax
@@ -77,6 +77,6 @@ inspect_asm::alloc_try_big_ok::try_down:
 	mov rdi, r15
 	mov rsi, r12
 	mov r14d, ecx
-	call qword ptr [rip + <bump_scope_core::raw_bump::RawBump<0x87940000000000000000000000000000, alloc::alloc::Global>>::reset_to_dummy_checkpoint@GOTPCREL]
+	call qword ptr [rip + <bump_scope::bump::Bump<0x86500000000000000000000000000000>>::reset_to_dummy_checkpoint@GOTPCREL]
 	mov ecx, r14d
 	jmp .LBB0_1

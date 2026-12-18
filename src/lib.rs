@@ -10,7 +10,7 @@ use std::{alloc::Global, alloc::Layout, ptr::NonNull};
 
 use bump_scope::{
     config::{BumpConfig, BumpConfigBuilder},
-    extra, Bump, BumpAllocation, BumpAllocator as _, MutBumpAllocator as _,
+    extra, Bump, BumpAllocation,
 };
 
 #[derive(Clone, Copy)]
@@ -31,7 +31,7 @@ const DOWN_4: BumpConfig = BumpConfigBuilder::new().upwards(false).min_align(4).
 macro_rules! alloc {
     (
         $(
-            mod $mod:ident fn($bump:ident, $value:ident: $value_ty:ty) -> &$($lifetime:lifetime)? mut $ty:ty
+            mod $mod:ident fn($bump:ident, $value:ident: $value_ty:ty) -> &$lifetime:lifetime mut $ty:ty
             { $body:expr } try { $try_body:expr }
             else { $blink_body:expr } try { $try_blink_body:expr }
         )*
@@ -41,61 +41,61 @@ macro_rules! alloc {
             pub mod $mod {
                 use super::*;
 
-                pub fn up$(<$lifetime>)?($bump: &$($lifetime)? Bump<UP_1>, $value: $value_ty) -> &$($lifetime)? mut $ty {
+                pub fn up<$lifetime>($bump: &$lifetime Bump<'_, UP_1>, $value: $value_ty) -> &$lifetime mut $ty {
                     $body.into_mut()
                 }
 
-                pub fn down$(<$lifetime>)?($bump: &$($lifetime)? Bump<DOWN_1>, $value: $value_ty) -> &$($lifetime)? mut $ty {
+                pub fn down<$lifetime>($bump: &$lifetime Bump<'_, DOWN_1>, $value: $value_ty) -> &$lifetime mut $ty {
                     $body.into_mut()
                 }
 
-                pub fn up_a$(<$lifetime>)?($bump: &$($lifetime)? Bump<UP_4>, $value: $value_ty) -> &$($lifetime)? mut $ty {
+                pub fn up_a<$lifetime>($bump: &$lifetime Bump<'_, UP_4>, $value: $value_ty) -> &$lifetime mut $ty {
                     $body.into_mut()
                 }
 
-                pub fn down_a$(<$lifetime>)?($bump: &$($lifetime)? Bump<DOWN_4>, $value: $value_ty) -> &$($lifetime)? mut $ty {
+                pub fn down_a<$lifetime>($bump: &$lifetime Bump<'_, DOWN_4>, $value: $value_ty) -> &$lifetime mut $ty {
                     $body.into_mut()
                 }
 
-                pub fn bumpalo$(<$lifetime>)?($bump: &$($lifetime)? bumpalo::Bump, $value: $value_ty) -> &$($lifetime)? mut $ty {
+                pub fn bumpalo<$lifetime>($bump: &$lifetime bumpalo::Bump, $value: $value_ty) -> &$lifetime mut $ty {
                     $body
                 }
 
-                pub fn bumpalo_a$(<$lifetime>)?($bump: &$($lifetime)? bumpalo::Bump<4>, $value: $value_ty) -> &$($lifetime)? mut $ty {
+                pub fn bumpalo_a<$lifetime>($bump: &$lifetime bumpalo::Bump<4>, $value: $value_ty) -> &$lifetime mut $ty {
                     $body
                 }
 
-                pub fn try_up$(<$lifetime>)?($bump: &$($lifetime)? Bump<UP_1>, $value: $value_ty) -> Option<&$($lifetime)? mut $ty> {
+                pub fn try_up<$lifetime>($bump: &$lifetime Bump<'_, UP_1>, $value: $value_ty) -> Option<&$lifetime mut $ty> {
                     $try_body.ok().map(|x| x.into_mut())
                 }
 
-                pub fn try_down$(<$lifetime>)?($bump: &$($lifetime)? Bump<DOWN_1>, $value: $value_ty) -> Option<&$($lifetime)? mut $ty> {
+                pub fn try_down<$lifetime>($bump: &$lifetime Bump<'_, DOWN_1>, $value: $value_ty) -> Option<&$lifetime mut $ty> {
                     $try_body.ok().map(|x| x.into_mut())
                 }
 
-                pub fn try_up_a$(<$lifetime>)?($bump: &$($lifetime)? Bump<UP_4>, $value: $value_ty) -> Option<&$($lifetime)? mut $ty> {
+                pub fn try_up_a<$lifetime>($bump: &$lifetime Bump<'_, UP_4>, $value: $value_ty) -> Option<&$lifetime mut $ty> {
                     $try_body.ok().map(|x| x.into_mut())
                 }
 
-                pub fn try_down_a$(<$lifetime>)?($bump: &$($lifetime)? Bump<DOWN_4>, $value: $value_ty) -> Option<&$($lifetime)? mut $ty> {
+                pub fn try_down_a<$lifetime>($bump: &$lifetime Bump<'_, DOWN_4>, $value: $value_ty) -> Option<&$lifetime mut $ty> {
                     $try_body.ok().map(|x| x.into_mut())
                 }
 
-                pub fn try_bumpalo$(<$lifetime>)?($bump: &$($lifetime)? bumpalo::Bump, $value: $value_ty) -> Option<&$($lifetime)? mut $ty> {
+                pub fn try_bumpalo<$lifetime>($bump: &$lifetime bumpalo::Bump, $value: $value_ty) -> Option<&$lifetime mut $ty> {
                     $try_body.ok()
                 }
 
-                pub fn try_bumpalo_a$(<$lifetime>)?($bump: &$($lifetime)? bumpalo::Bump<4>, $value: $value_ty) -> Option<&$($lifetime)? mut $ty> {
+                pub fn try_bumpalo_a<$lifetime>($bump: &$lifetime bumpalo::Bump<4>, $value: $value_ty) -> Option<&$lifetime mut $ty> {
                     $try_body.ok()
                 }
 
                 #[allow(unreachable_code, unused_variables)]
-                pub fn blink_alloc$(<$lifetime>)?($bump: &$($lifetime)? blink_alloc::Blink, $value: $value_ty) -> &$($lifetime)? mut $ty {
+                pub fn blink_alloc<$lifetime>($bump: &$lifetime blink_alloc::Blink, $value: $value_ty) -> &$lifetime mut $ty {
                     $blink_body
                 }
 
                 #[allow(unreachable_code, unused_variables)]
-                pub fn try_blink_alloc$(<$lifetime>)?($bump: &$($lifetime)? blink_alloc::Blink, $value: $value_ty) -> Option<&$($lifetime)? mut $ty> {
+                pub fn try_blink_alloc<$lifetime>($bump: &$lifetime blink_alloc::Blink, $value: $value_ty) -> Option<&$lifetime mut $ty> {
                     $try_blink_body
                 }
             }
@@ -106,7 +106,7 @@ macro_rules! alloc {
 macro_rules! alloc_try_with {
     (
         $(
-            mod $mod:ident fn -> Result<&$($lifetime:lifetime)? mut $ok:ty, $err:ty>;
+            mod $mod:ident fn -> Result<&$lifetime:lifetime mut $ok:ty, $err:ty>;
         )*
     ) => {
 
@@ -114,43 +114,27 @@ macro_rules! alloc_try_with {
             pub mod $mod {
                 use super::*;
 
-                pub fn up$(<$lifetime>)?(bump: &$($lifetime)? Bump<UP_1>, f: fn() -> Result<$ok, $err>) -> Result<&$($lifetime)? mut $ok, $err> {
+                pub fn up<$lifetime>(bump: &$lifetime Bump<UP_1>, f: fn() -> Result<$ok, $err>) -> Result<&$lifetime mut $ok, $err> {
                     bump.alloc_try_with(f).map(BumpAllocation::into_mut)
                 }
 
-                pub fn down$(<$lifetime>)?(bump: &$($lifetime)? Bump<DOWN_1>, f: fn() -> Result<$ok, $err>) -> Result<&$($lifetime)? mut $ok, $err> {
+                pub fn down<$lifetime>(bump: &$lifetime Bump<DOWN_1>, f: fn() -> Result<$ok, $err>) -> Result<&$lifetime mut $ok, $err> {
                     bump.alloc_try_with(f).map(BumpAllocation::into_mut)
                 }
 
-                pub fn try_up$(<$lifetime>)?(bump: &$($lifetime)? Bump<UP_1>, f: fn() -> Result<$ok, $err>) -> Option<Result<&$($lifetime)? mut $ok, $err>> {
+                pub fn try_up<$lifetime>(bump: &$lifetime Bump<UP_1>, f: fn() -> Result<$ok, $err>) -> Option<Result<&$lifetime mut $ok, $err>> {
                     bump.try_alloc_try_with(f).ok().map(|x| x.map(BumpAllocation::into_mut))
                 }
 
-                pub fn try_down$(<$lifetime>)?(bump: &$($lifetime)? Bump<DOWN_1>, f: fn() -> Result<$ok, $err>) -> Option<Result<&$($lifetime)? mut $ok, $err>> {
+                pub fn try_down<$lifetime>(bump: &$lifetime Bump<DOWN_1>, f: fn() -> Result<$ok, $err>) -> Option<Result<&$lifetime mut $ok, $err>> {
                     bump.try_alloc_try_with(f).ok().map(|x| x.map(BumpAllocation::into_mut))
                 }
 
-                pub fn up_mut$(<$lifetime>)?(bump: &mut $($lifetime)? Bump<UP_1>, f: fn() -> Result<$ok, $err>) -> Result<&$($lifetime)? mut $ok, $err> {
-                   bump.mut_alloc_try_with(f).map(BumpAllocation::into_mut)
-                }
-
-                pub fn down_mut$(<$lifetime>)?(bump: &mut $($lifetime)? Bump<DOWN_1>, f: fn() -> Result<$ok, $err>) -> Result<&$($lifetime)? mut $ok, $err> {
-                    bump.mut_alloc_try_with(f).map(BumpAllocation::into_mut)
-                }
-
-                pub fn try_up_mut$(<$lifetime>)?(bump: &mut $($lifetime)? Bump<UP_1>, f: fn() -> Result<$ok, $err>) -> Option<Result<&$($lifetime)? mut $ok, $err>> {
-                    bump.mut_try_alloc_try_with(f).ok().map(|x| x.map(BumpAllocation::into_mut))
-                }
-
-                pub fn try_down_mut$(<$lifetime>)?(bump: &mut $($lifetime)? Bump<DOWN_1>, f: fn() -> Result<$ok, $err>) -> Option<Result<&$($lifetime)? mut $ok, $err>> {
-                    bump.mut_try_alloc_try_with(f).ok().map(|x| x.map(BumpAllocation::into_mut))
-                }
-
-                pub fn bumpalo$(<$lifetime>)?(bump: &$($lifetime)? bumpalo::Bump, f: fn() -> Result<$ok, $err>) -> Result<&$($lifetime)? mut $ok, $err> {
+                pub fn bumpalo<$lifetime>(bump: &$lifetime bumpalo::Bump, f: fn() -> Result<$ok, $err>) -> Result<&$lifetime mut $ok, $err> {
                     bump.alloc_try_with(f)
                 }
 
-                pub fn try_bumpalo$(<$lifetime>)?(bump: &$($lifetime)? bumpalo::Bump, f: fn() -> Result<$ok, $err>) -> Option<Result<&$($lifetime)? mut $ok, $err>> {
+                pub fn try_bumpalo<$lifetime>(bump: &$lifetime bumpalo::Bump, f: fn() -> Result<$ok, $err>) -> Option<Result<&$lifetime mut $ok, $err>> {
                     match bump.try_alloc_try_with(f) {
                         Ok(ok) => Some(Ok(ok)),
                         Err(err) => match err {
@@ -165,11 +149,11 @@ macro_rules! alloc_try_with {
 }
 
 alloc! {
-    mod alloc_zst fn(bump, value: zst) -> &mut zst { bump.alloc(value) } try { bump.try_alloc(value) } else { bump.emplace().value(value) } try { bump.emplace().try_value(value).ok() }
-    mod alloc_u8 fn(bump, value: u8) -> &mut u8 { bump.alloc(value) } try { bump.try_alloc(value) } else { bump.emplace().value(value) } try { bump.emplace().try_value(value).ok() }
-    mod alloc_u32 fn(bump, value: u32) -> &mut u32 { bump.alloc(value) } try { bump.try_alloc(value) } else { bump.emplace().value(value) } try { bump.emplace().try_value(value).ok() }
-    mod alloc_vec3 fn(bump, value: vec3) -> &mut vec3 { bump.alloc(value) } try { bump.try_alloc(value) } else { bump.emplace().value(value) } try { bump.emplace().try_value(value).ok() }
-    mod alloc_12_u32 fn(bump, value: [u32;12]) -> &mut [u32;12] { bump.alloc(value) } try { bump.try_alloc(value) } else { bump.emplace().value(value) } try { bump.emplace().try_value(value).ok() }
+    mod alloc_zst fn(bump, value: zst) -> &'a mut zst { bump.alloc(value) } try { bump.try_alloc(value) } else { bump.emplace().value(value) } try { bump.emplace().try_value(value).ok() }
+    mod alloc_u8 fn(bump, value: u8) -> &'a mut u8 { bump.alloc(value) } try { bump.try_alloc(value) } else { bump.emplace().value(value) } try { bump.emplace().try_value(value).ok() }
+    mod alloc_u32 fn(bump, value: u32) -> &'a mut u32 { bump.alloc(value) } try { bump.try_alloc(value) } else { bump.emplace().value(value) } try { bump.emplace().try_value(value).ok() }
+    mod alloc_vec3 fn(bump, value: vec3) -> &'a mut vec3 { bump.alloc(value) } try { bump.try_alloc(value) } else { bump.emplace().value(value) } try { bump.emplace().try_value(value).ok() }
+    mod alloc_12_u32 fn(bump, value: [u32;12]) -> &'a mut [u32;12] { bump.alloc(value) } try { bump.try_alloc(value) } else { bump.emplace().value(value) } try { bump.emplace().try_value(value).ok() }
     mod alloc_big fn(bump, value: &big) -> &'a mut big { bump.alloc_with(|| *value) } try { bump.try_alloc_with(|| *value) } else { bump.emplace().value(*value) } try { bump.emplace().try_value(*value).ok() }
     mod alloc_str fn(bump, value: &str) -> &'a mut str { bump.alloc_str(value) } try { bump.try_alloc_str(value) } else { bump.copy_str(value) } try { bump.try_copy_str(value) }
     mod alloc_u32_slice fn(bump, value: &[u32]) -> &'a mut [u32] { bump.alloc_slice_copy(value) } try { bump.try_alloc_slice_copy(value) } else { bump.copy_slice(value) } try { bump.try_copy_slice(value) }
@@ -177,22 +161,22 @@ alloc! {
 }
 
 alloc_try_with! {
-    mod alloc_try_u32 fn -> Result<&mut u32, u32>;
-    mod alloc_try_big_ok fn -> Result<&mut big, u32>;
+    mod alloc_try_u32 fn -> Result<&'a mut u32, u32>;
+    mod alloc_try_big_ok fn -> Result<&'a mut big, u32>;
 }
 
 pub mod alloc_overaligned_but_size_matches {
     use super::*;
 
-    pub fn up(bump: &Bump<UP_4>, value: [u8; 4]) -> &[u8; 4] {
+    pub fn up<'a>(bump: &'a Bump<UP_4>, value: [u8; 4]) -> &'a [u8; 4] {
         bump.alloc(value).into_ref()
     }
 
-    pub fn down(bump: &Bump<DOWN_4>, value: [u8; 4]) -> &[u8; 4] {
+    pub fn down<'a>(bump: &'a Bump<DOWN_4>, value: [u8; 4]) -> &'a [u8; 4] {
         bump.alloc(value).into_ref()
     }
 
-    pub fn down_big(bump: &Bump<DOWN_4>, value: [u8; 40]) -> &[u8; 40] {
+    pub fn down_big<'a>(bump: &'a Bump<DOWN_4>, value: [u8; 40]) -> &'a [u8; 40] {
         bump.alloc(value).into_ref()
     }
 }
@@ -380,19 +364,19 @@ pub mod alloc_iter_u32 {
     }
 
     pub fn mut_up<'a>(bump: &'a mut Bump<UP_1>, slice: &[u32]) -> &'a [u32] {
-        bump.mut_alloc_iter(slice.iter().copied()).into_mut()
+        bump.greedy_alloc_iter(slice.iter().copied()).into_mut()
     }
 
     pub fn mut_up_a<'a>(bump: &'a mut Bump<UP_4>, slice: &[u32]) -> &'a [u32] {
-        bump.mut_alloc_iter(slice.iter().copied()).into_mut()
+        bump.greedy_alloc_iter(slice.iter().copied()).into_mut()
     }
 
     pub fn mut_down<'a>(bump: &'a mut Bump<DOWN_1>, slice: &[u32]) -> &'a [u32] {
-        bump.mut_alloc_iter(slice.iter().copied()).into_mut()
+        bump.greedy_alloc_iter(slice.iter().copied()).into_mut()
     }
 
     pub fn mut_down_a<'a>(bump: &'a mut Bump<DOWN_4>, slice: &[u32]) -> &'a [u32] {
-        bump.mut_alloc_iter(slice.iter().copied()).into_mut()
+        bump.greedy_alloc_iter(slice.iter().copied()).into_mut()
     }
 
     pub fn try_up<'a>(bump: &'a Bump<UP_1>, slice: &[u32]) -> Option<&'a [u32]> {
@@ -444,25 +428,25 @@ pub mod alloc_iter_u32 {
     }
 
     pub fn try_mut_up<'a>(bump: &'a mut Bump<UP_1>, slice: &[u32]) -> Option<&'a [u32]> {
-        bump.mut_try_alloc_iter(slice.iter().copied())
+        bump.try_greedy_alloc_iter(slice.iter().copied())
             .ok()
             .map(BumpAllocation::into_ref)
     }
 
     pub fn try_mut_up_a<'a>(bump: &'a mut Bump<UP_4>, slice: &[u32]) -> Option<&'a [u32]> {
-        bump.mut_try_alloc_iter(slice.iter().copied())
+        bump.try_greedy_alloc_iter(slice.iter().copied())
             .ok()
             .map(BumpAllocation::into_ref)
     }
 
     pub fn try_mut_down<'a>(bump: &'a mut Bump<DOWN_1>, slice: &[u32]) -> Option<&'a [u32]> {
-        bump.mut_try_alloc_iter(slice.iter().copied())
+        bump.try_greedy_alloc_iter(slice.iter().copied())
             .ok()
             .map(BumpAllocation::into_ref)
     }
 
     pub fn try_mut_down_a<'a>(bump: &'a mut Bump<DOWN_4>, slice: &[u32]) -> Option<&'a [u32]> {
-        bump.mut_try_alloc_iter(slice.iter().copied())
+        bump.try_greedy_alloc_iter(slice.iter().copied())
             .ok()
             .map(BumpAllocation::into_ref)
     }
@@ -516,22 +500,22 @@ pub mod alloc_fmt {
     }
 
     pub fn mut_up<'a>(bump: &'a mut Bump<UP_1>, display: &str) -> &'a str {
-        bump.mut_alloc_fmt(format_args!("begin{display}end"))
+        bump.greedy_alloc_fmt(format_args!("begin{display}end"))
             .into_ref()
     }
 
     pub fn mut_up_a<'a>(bump: &'a mut Bump<UP_4>, display: &str) -> &'a str {
-        bump.mut_alloc_fmt(format_args!("begin{display}end"))
+        bump.greedy_alloc_fmt(format_args!("begin{display}end"))
             .into_ref()
     }
 
     pub fn mut_down<'a>(bump: &'a mut Bump<DOWN_1>, display: &str) -> &'a str {
-        bump.mut_alloc_fmt(format_args!("begin{display}end"))
+        bump.greedy_alloc_fmt(format_args!("begin{display}end"))
             .into_ref()
     }
 
     pub fn mut_down_a<'a>(bump: &'a mut Bump<DOWN_4>, display: &str) -> &'a str {
-        bump.mut_alloc_fmt(format_args!("begin{display}end"))
+        bump.greedy_alloc_fmt(format_args!("begin{display}end"))
             .into_ref()
     }
 
@@ -560,25 +544,25 @@ pub mod alloc_fmt {
     }
 
     pub fn try_mut_up<'a>(bump: &'a mut Bump<UP_1>, display: &str) -> Option<&'a str> {
-        bump.mut_try_alloc_fmt(format_args!("begin{display}end"))
+        bump.try_greedy_alloc_fmt(format_args!("begin{display}end"))
             .ok()
             .map(BumpAllocation::into_ref)
     }
 
     pub fn try_mut_up_a<'a>(bump: &'a mut Bump<UP_4>, display: &str) -> Option<&'a str> {
-        bump.mut_try_alloc_fmt(format_args!("begin{display}end"))
+        bump.try_greedy_alloc_fmt(format_args!("begin{display}end"))
             .ok()
             .map(BumpAllocation::into_ref)
     }
 
     pub fn try_mut_down<'a>(bump: &'a mut Bump<DOWN_1>, display: &str) -> Option<&'a str> {
-        bump.mut_try_alloc_fmt(format_args!("begin{display}end"))
+        bump.try_greedy_alloc_fmt(format_args!("begin{display}end"))
             .ok()
             .map(BumpAllocation::into_ref)
     }
 
     pub fn try_mut_down_a<'a>(bump: &'a mut Bump<DOWN_4>, display: &str) -> Option<&'a str> {
-        bump.mut_try_alloc_fmt(format_args!("begin{display}end"))
+        bump.try_greedy_alloc_fmt(format_args!("begin{display}end"))
             .ok()
             .map(BumpAllocation::into_ref)
     }
@@ -588,27 +572,31 @@ pub mod vec_map {
     use super::*;
     use std::{alloc::AllocError, num::NonZeroU32};
 
-    pub fn same(vec: Vec<u32, &Bump>) -> Vec<Option<NonZeroU32>, &Bump> {
+    pub fn same<'a>(vec: Vec<u32, &'a Bump<'a>>) -> Vec<Option<NonZeroU32>, &'a Bump<'a>> {
         extra::vec_map(vec, NonZeroU32::new)
     }
 
-    pub fn try_same(vec: Vec<u32, &Bump>) -> Result<Vec<Option<NonZeroU32>, &Bump>, AllocError> {
+    pub fn try_same<'a>(
+        vec: Vec<u32, &'a Bump<'a>>,
+    ) -> Result<Vec<Option<NonZeroU32>, &'a Bump<'a>>, AllocError> {
         extra::vec_try_map(vec, NonZeroU32::new)
     }
 
-    pub fn grow(vec: Vec<u32, &Bump>) -> Vec<u64, &Bump> {
+    pub fn grow<'a>(vec: Vec<u32, &'a Bump<'a>>) -> Vec<u64, &'a Bump<'a>> {
         extra::vec_map(vec, |i| i as _)
     }
 
-    pub fn try_grow(vec: Vec<u32, &Bump>) -> Result<Vec<u64, &Bump>, AllocError> {
+    pub fn try_grow<'a>(vec: Vec<u32, &'a Bump<'a>>) -> Result<Vec<u64, &'a Bump<'a>>, AllocError> {
         extra::vec_try_map(vec, |i| i as _)
     }
 
-    pub fn shrink(vec: Vec<u64, &Bump>) -> Vec<u32, &Bump> {
+    pub fn shrink<'a>(vec: Vec<u64, &'a Bump>) -> Vec<u32, &'a Bump<'a>> {
         extra::vec_map(vec, |i| i as _)
     }
 
-    pub fn try_shrink(vec: Vec<u64, &Bump>) -> Result<Vec<u32, &Bump>, AllocError> {
+    pub fn try_shrink<'a>(
+        vec: Vec<u64, &'a Bump<'a>>,
+    ) -> Result<Vec<u32, &'a Bump<'a>>, AllocError> {
         extra::vec_try_map(vec, |i| i as _)
     }
 }

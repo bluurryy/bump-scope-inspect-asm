@@ -4,7 +4,7 @@ inspect_asm::grow::up:
 	push rbx
 	mov rbx, r9
 	lea r9, [rsi + rcx]
-	mov rax, qword ptr [rdi]
+	mov rax, qword ptr [rdi + 32]
 	mov rdx, qword ptr [rax]
 	xor r9, rdx
 	lea r10, [r8 - 1]
@@ -49,7 +49,7 @@ inspect_asm::grow::up:
 	mov r15, rsi
 	mov rsi, r8
 	mov rdx, rbx
-	call qword ptr [rip + <bump_scope_core::raw_bump::RawBump<0x8f940000000000000000000000000000, alloc::alloc::Global>>::alloc_in_another_chunk::<core::alloc::AllocError>@GOTPCREL]
+	call qword ptr [rip + <bump_scope::bump::Bump<0x8e500000000000000000000000000000>>::alloc_in_another_chunk::<core::alloc::AllocError>@GOTPCREL]
 	test rax, rax
 	je .LBB0_6
 	mov rdi, rax
@@ -62,7 +62,7 @@ inspect_asm::grow::up:
 	mov rsi, r8
 	mov rdx, rbx
 	mov r15, rcx
-	call qword ptr [rip + <bump_scope_core::raw_bump::RawBump<0x8f940000000000000000000000000000, alloc::alloc::Global>>::alloc_in_another_chunk::<core::alloc::AllocError>@GOTPCREL]
+	call qword ptr [rip + <bump_scope::bump::Bump<0x8e500000000000000000000000000000>>::alloc_in_another_chunk::<core::alloc::AllocError>@GOTPCREL]
 	mov rcx, r15
 	mov rsi, r14
 	mov r14, rax

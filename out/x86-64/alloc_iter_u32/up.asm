@@ -17,7 +17,7 @@ inspect_asm::alloc_iter_u32::up:
 	jae .LBB0_3
 .LBB0_0:
 	mov rsi, qword ptr [rsp + 24]
-	mov rsi, qword ptr [rsi]
+	mov rsi, qword ptr [rsi + 32]
 	lea rcx, [rax + 4*rcx]
 	cmp rcx, qword ptr [rsi]
 	je .LBB0_1
@@ -44,7 +44,7 @@ inspect_asm::alloc_iter_u32::up:
 	mov r8d, 4
 	xor esi, esi
 	mov r14, rdx
-	call <alloc::raw_vec::RawVecInner<_>>::reserve::do_reserve_and_handle::<&bump_scope::bump::Bump<0x8f940000000000000000000000000000>>
+	call <alloc::raw_vec::RawVecInner<_>>::reserve::do_reserve_and_handle::<&bump_scope::bump::Bump<0x8e500000000000000000000000000000>>
 	mov r15, qword ptr [rsp + 16]
 	mov r12, qword ptr [rsp + 32]
 	lea rdi, [r15 + 4*r12]
@@ -64,7 +64,7 @@ inspect_asm::alloc_iter_u32::up:
 	mov rcx, qword ptr [rsp + 16]
 	mov rsi, qword ptr [rsp + 24]
 	lea rdi, [rcx + 4*rdx]
-	mov rdx, qword ptr [rsi]
+	mov rdx, qword ptr [rsi + 32]
 	cmp rdi, qword ptr [rdx]
 	jne .LBB0_5
 	mov qword ptr [rdx], rcx

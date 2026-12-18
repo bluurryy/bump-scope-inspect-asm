@@ -1,6 +1,6 @@
 inspect_asm::alloc_u8::up:
 	push rbx
-	mov rcx, qword ptr [rdi]
+	mov rcx, qword ptr [rdi + 32]
 	mov rax, qword ptr [rcx]
 	lea rdx, [rax + 1]
 	cmp rdx, qword ptr [rcx + 8]
@@ -11,7 +11,7 @@ inspect_asm::alloc_u8::up:
 	ret
 .LBB0_0:
 	mov ebx, esi
-	call qword ptr [rip + <bump_scope_core::raw_bump::RawBump<0x8f940000000000000000000000000000, alloc::alloc::Global>>::alloc_sized_in_another_chunk::<!, core::mem::maybe_uninit::MaybeUninit<u8>>@GOTPCREL]
+	call qword ptr [rip + <bump_scope::bump::Bump<0x8e500000000000000000000000000000>>::alloc_sized_in_another_chunk::<!, core::mem::maybe_uninit::MaybeUninit<u8>>@GOTPCREL]
 	mov esi, ebx
 	mov byte ptr [rax], sil
 	pop rbx

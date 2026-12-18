@@ -8,7 +8,7 @@ inspect_asm::alloc_try_u32::down:
 	push rax
 	mov r14, rsi
 	mov rbx, rdi
-	mov r15, qword ptr [rsi]
+	mov r15, qword ptr [rsi + 32]
 	mov r13, qword ptr [r15]
 	mov r12, r13
 	and r12, -4
@@ -22,15 +22,15 @@ inspect_asm::alloc_try_u32::down:
 	mov dword ptr [r12 + 4], edx
 	test al, 1
 	je .LBB0_2
-	mov rax, qword ptr [r14]
+	mov rax, qword ptr [r14 + 32]
 	cmp r12, qword ptr [rax]
 	jne .LBB0_1
-	cmp r15, qword ptr [rip + bump_scope_core::chunk_types::dummy_chunk::CONST_CONSTRUCTED_DOWNWARDS@GOTPCREL]
+	cmp r15, qword ptr [rip + bump_scope::chunk_types::dummy_chunk::CONST_CONSTRUCTED_DOWNWARDS@GOTPCREL]
 	je .LBB0_5
-	cmp r15, qword ptr [rip + bump_scope_core::chunk_types::dummy_chunk::CLAIMED_DOWNWARDS@GOTPCREL]
+	cmp r15, qword ptr [rip + bump_scope::chunk_types::dummy_chunk::CLAIMED_DOWNWARDS@GOTPCREL]
 	je .LBB0_5
 	mov qword ptr [r15], r13
-	mov qword ptr [r14], r15
+	mov qword ptr [r14 + 32], r15
 .LBB0_1:
 	mov dword ptr [rbx + 4], edx
 	mov eax, 1
@@ -53,7 +53,7 @@ inspect_asm::alloc_try_u32::down:
 .LBB0_4:
 	mov rdi, r14
 	mov r12, rdx
-	call qword ptr [rip + <bump_scope_core::raw_bump::RawBump<0x87940000000000000000000000000000, alloc::alloc::Global>>::alloc_sized_in_another_chunk::<!, core::mem::maybe_uninit::MaybeUninit<core::result::Result<u32, u32>>>@GOTPCREL]
+	call qword ptr [rip + <bump_scope::bump::Bump<0x86500000000000000000000000000000>>::alloc_sized_in_another_chunk::<!, core::result::Result<u32, u32>>@GOTPCREL]
 	mov rdx, r12
 	mov r12, rax
 	jmp .LBB0_0
@@ -61,6 +61,6 @@ inspect_asm::alloc_try_u32::down:
 	mov ebp, edx
 	mov rdi, r14
 	mov rsi, r15
-	call qword ptr [rip + <bump_scope_core::raw_bump::RawBump<0x87940000000000000000000000000000, alloc::alloc::Global>>::reset_to_dummy_checkpoint@GOTPCREL]
+	call qword ptr [rip + <bump_scope::bump::Bump<0x86500000000000000000000000000000>>::reset_to_dummy_checkpoint@GOTPCREL]
 	mov edx, ebp
 	jmp .LBB0_1

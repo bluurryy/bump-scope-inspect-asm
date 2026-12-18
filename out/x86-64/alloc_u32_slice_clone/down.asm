@@ -3,7 +3,7 @@ inspect_asm::alloc_u32_slice_clone::down:
 	push r14
 	push rbx
 	lea rbx, [4*rdx]
-	mov rax, qword ptr [rdi]
+	mov rax, qword ptr [rdi + 32]
 	mov r14, qword ptr [rax]
 	mov rcx, r14
 	sub rcx, qword ptr [rax + 8]
@@ -30,7 +30,7 @@ inspect_asm::alloc_u32_slice_clone::down:
 	mov r14, rsi
 	mov rsi, rdx
 	mov r15, rdx
-	call qword ptr [rip + <bump_scope_core::raw_bump::RawBump<0x87940000000000000000000000000000, alloc::alloc::Global>>::alloc_slice_in_another_chunk::<!, core::mem::maybe_uninit::MaybeUninit<u32>>@GOTPCREL]
+	call qword ptr [rip + <bump_scope::bump::Bump<0x86500000000000000000000000000000>>::alloc_slice_in_another_chunk::<!, core::mem::maybe_uninit::MaybeUninit<u32>>@GOTPCREL]
 	mov rsi, r14
 	mov rdx, r15
 	mov r14, rax

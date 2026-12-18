@@ -3,7 +3,7 @@ inspect_asm::alloc_str::try_down_a:
 	push rbx
 	push rax
 	mov rbx, rdx
-	mov rax, qword ptr [rdi]
+	mov rax, qword ptr [rdi + 32]
 	mov r14, qword ptr [rax]
 	mov rcx, r14
 	sub rcx, qword ptr [rax + 8]
@@ -26,7 +26,7 @@ inspect_asm::alloc_str::try_down_a:
 .LBB0_2:
 	mov r14, rsi
 	mov rsi, rbx
-	call qword ptr [rip + <bump_scope_core::raw_bump::RawBump<0xa7940000000000000000000000000000, alloc::alloc::Global>>::alloc_slice_in_another_chunk::<core::alloc::AllocError, u8>@GOTPCREL]
+	call qword ptr [rip + <bump_scope::bump::Bump<0xa6500000000000000000000000000000>>::alloc_slice_in_another_chunk::<core::alloc::AllocError, u8>@GOTPCREL]
 	mov rsi, r14
 	mov r14, rax
 	test rax, rax

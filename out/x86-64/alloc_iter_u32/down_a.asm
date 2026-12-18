@@ -17,7 +17,7 @@ inspect_asm::alloc_iter_u32::down_a:
 	jae .LBB0_3
 .LBB0_0:
 	mov rcx, qword ptr [rsp + 24]
-	mov r14, qword ptr [rcx]
+	mov r14, qword ptr [rcx + 32]
 	cmp rax, qword ptr [r14]
 	je .LBB0_1
 	xor ebx, ebx
@@ -55,7 +55,7 @@ inspect_asm::alloc_iter_u32::down_a:
 	mov r8d, 4
 	xor esi, esi
 	mov r14, rdx
-	call <alloc::raw_vec::RawVecInner<_>>::reserve::do_reserve_and_handle::<bump_scope::containers::mut_bump_vec::AllocatorWrapper<bump_scope::bump::Bump<0xa7940000000000000000000000000000>>>
+	call <alloc::raw_vec::RawVecInner<_>>::reserve::do_reserve_and_handle::<&bump_scope::bump::Bump<0xa6500000000000000000000000000000>>
 	mov r15, qword ptr [rsp + 16]
 	mov r12, qword ptr [rsp + 32]
 	lea rdi, [r15 + 4*r12]
@@ -74,7 +74,7 @@ inspect_asm::alloc_iter_u32::down_a:
 	je .LBB0_5
 	mov rsi, qword ptr [rsp + 16]
 	mov rdx, qword ptr [rsp + 24]
-	mov rdx, qword ptr [rdx]
+	mov rdx, qword ptr [rdx + 32]
 	cmp rsi, qword ptr [rdx]
 	jne .LBB0_5
 	lea rcx, [rsi + 4*rcx]

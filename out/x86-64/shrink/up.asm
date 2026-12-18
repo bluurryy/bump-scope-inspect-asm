@@ -3,7 +3,7 @@ inspect_asm::shrink::up:
 	test rax, rsi
 	jne .LBB0_1
 	lea rdx, [rsi + rcx]
-	mov rax, qword ptr [rdi]
+	mov rax, qword ptr [rdi + 32]
 	cmp rdx, qword ptr [rax]
 	je .LBB0_0
 	mov rax, rsi
@@ -17,4 +17,4 @@ inspect_asm::shrink::up:
 	mov rdx, rcx
 	ret
 .LBB0_1:
-	jmp qword ptr [rip + bump_scope_core::allocator_impl::shrink::shrink_unfit::<0x8f940000000000000000000000000000, alloc::alloc::Global>@GOTPCREL]
+	jmp qword ptr [rip + bump_scope::allocator_impl::shrink::shrink_unfit::<0x8e500000000000000000000000000000, alloc::alloc::Global>@GOTPCREL]

@@ -18,7 +18,7 @@ inspect_asm::vec_map::grow:
 	jne .LBB0_2
 	xor eax, eax
 	lea rsi, [r15 + 4*rdx]
-	mov rdx, qword ptr [rcx]
+	mov rdx, qword ptr [rcx + 32]
 	cmp rsi, qword ptr [rdx]
 	jne .LBB0_1
 .LBB0_0:
@@ -40,7 +40,7 @@ inspect_asm::vec_map::grow:
 	mov r8d, 8
 	xor esi, esi
 	mov rdx, r14
-	call <alloc::raw_vec::RawVecInner<_>>::reserve::do_reserve_and_handle::<&bump_scope::bump::Bump<0x8f940000000000000000000000000000>>
+	call <alloc::raw_vec::RawVecInner<_>>::reserve::do_reserve_and_handle::<&bump_scope::bump::Bump<0x8e500000000000000000000000000000>>
 	lea rdi, [4*r14]
 	lea rcx, [r15 + 4*r14]
 	mov rdx, qword ptr [rsp + 8]
@@ -96,12 +96,12 @@ inspect_asm::vec_map::grow:
 	mov r15, qword ptr [rsp + 32]
 	mov rdx, qword ptr [rsp + 40]
 	lea rsi, [r15 + 4*rdx]
-	mov rdx, qword ptr [rcx]
+	mov rdx, qword ptr [rcx + 32]
 	cmp rsi, qword ptr [rdx]
 	jne .LBB0_1
 	jmp .LBB0_0
 	mov rbx, rax
 	mov rdi, rsp
-	call core::ptr::drop_glue::<bump_scope::extra::map::vec_map_fallback::DropGuard<u32, u64, &bump_scope::bump::Bump<0x8f940000000000000000000000000000>>>
+	call core::ptr::drop_glue::<bump_scope::extra::map::vec_map_fallback::DropGuard<u32, u64, &bump_scope::bump::Bump<0x8e500000000000000000000000000000>>>
 	mov rdi, rbx
 	call _Unwind_Resume@PLT

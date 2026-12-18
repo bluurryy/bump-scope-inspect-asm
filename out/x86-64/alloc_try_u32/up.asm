@@ -8,7 +8,7 @@ inspect_asm::alloc_try_u32::up:
 	push rax
 	mov r14, rsi
 	mov rbx, rdi
-	mov r15, qword ptr [rsi]
+	mov r15, qword ptr [rsi + 32]
 	mov r13, qword ptr [r15]
 	lea r12, [r13 + 3]
 	and r12, -4
@@ -17,22 +17,22 @@ inspect_asm::alloc_try_u32::up:
 	ja .LBB0_4
 	mov qword ptr [r15], rax
 .LBB0_0:
-	mov rax, qword ptr [r14]
+	mov rax, qword ptr [r14 + 32]
 	mov rbp, qword ptr [rax]
 	call rdx
 	mov dword ptr [r12], eax
 	mov dword ptr [r12 + 4], edx
 	test al, 1
 	je .LBB0_2
-	mov rax, qword ptr [r14]
+	mov rax, qword ptr [r14 + 32]
 	cmp rbp, qword ptr [rax]
 	jne .LBB0_1
-	cmp r15, qword ptr [rip + bump_scope_core::chunk_types::dummy_chunk::CONST_CONSTRUCTED_UPWARDS@GOTPCREL]
+	cmp r15, qword ptr [rip + bump_scope::chunk_types::dummy_chunk::CONST_CONSTRUCTED_UPWARDS@GOTPCREL]
 	je .LBB0_5
-	cmp r15, qword ptr [rip + bump_scope_core::chunk_types::dummy_chunk::CLAIMED_UPWARDS@GOTPCREL]
+	cmp r15, qword ptr [rip + bump_scope::chunk_types::dummy_chunk::CLAIMED_UPWARDS@GOTPCREL]
 	je .LBB0_5
 	mov qword ptr [r15], r13
-	mov qword ptr [r14], r15
+	mov qword ptr [r14 + 32], r15
 .LBB0_1:
 	mov dword ptr [rbx + 4], edx
 	mov eax, 1
@@ -55,7 +55,7 @@ inspect_asm::alloc_try_u32::up:
 .LBB0_4:
 	mov rdi, r14
 	mov r12, rdx
-	call qword ptr [rip + <bump_scope_core::raw_bump::RawBump<0x8f940000000000000000000000000000, alloc::alloc::Global>>::alloc_sized_in_another_chunk::<!, core::mem::maybe_uninit::MaybeUninit<core::result::Result<u32, u32>>>@GOTPCREL]
+	call qword ptr [rip + <bump_scope::bump::Bump<0x8e500000000000000000000000000000>>::alloc_sized_in_another_chunk::<!, core::result::Result<u32, u32>>@GOTPCREL]
 	mov rdx, r12
 	mov r12, rax
 	jmp .LBB0_0
@@ -63,6 +63,6 @@ inspect_asm::alloc_try_u32::up:
 	mov ebp, edx
 	mov rdi, r14
 	mov rsi, r15
-	call qword ptr [rip + <bump_scope_core::raw_bump::RawBump<0x8f940000000000000000000000000000, alloc::alloc::Global>>::reset_to_dummy_checkpoint@GOTPCREL]
+	call qword ptr [rip + <bump_scope::bump::Bump<0x8e500000000000000000000000000000>>::reset_to_dummy_checkpoint@GOTPCREL]
 	mov edx, ebp
 	jmp .LBB0_1

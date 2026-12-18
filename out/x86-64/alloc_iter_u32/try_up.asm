@@ -53,7 +53,7 @@ inspect_asm::alloc_iter_u32::try_up:
 	lea rdi, [rsp + 64]
 	lea rsi, [rsp + 32]
 	mov rdx, rbx
-	call <alloc::raw_vec::RawVecInner<&bump_scope::bump::Bump<0x8f940000000000000000000000000000>>>::finish_grow
+	call <alloc::raw_vec::RawVecInner<&bump_scope::bump::Bump<0x8e500000000000000000000000000000>>>::finish_grow
 	cmp byte ptr [rsp + 64], 0
 	jne .LBB0_5
 	mov rax, qword ptr [rsp + 72]
@@ -66,7 +66,7 @@ inspect_asm::alloc_iter_u32::try_up:
 	cmp r14, rbx
 	jae .LBB0_4
 	mov rcx, qword ptr [rsp]
-	mov rdx, qword ptr [rcx]
+	mov rdx, qword ptr [rcx + 32]
 	lea rcx, [rax + 4*rbx]
 	cmp rcx, qword ptr [rdx]
 	jne .LBB0_4
@@ -92,7 +92,7 @@ inspect_asm::alloc_iter_u32::try_up:
 	mov rcx, qword ptr [rsp + 8]
 	add r15, rcx
 	mov rax, qword ptr [rsp]
-	mov rax, qword ptr [rax]
+	mov rax, qword ptr [rax + 32]
 	cmp r15, qword ptr [rax]
 	je .LBB0_7
 .LBB0_6:

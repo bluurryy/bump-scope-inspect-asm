@@ -26,15 +26,10 @@ dependencies = [
 [[package]]
 name = "bump-scope"
 version = "3.0.0-dev"
-source = "git+https://github.com/bluurryy/bump-scope?rev=45b4d32adb37147fba02b23796a266addcdc2dee#45b4d32adb37147fba02b23796a266addcdc2dee"
+source = "git+https://github.com/bluurryy/bump-scope?rev=3b009dbc1848c7ec7b71466f31a0668fc4b53222#3b009dbc1848c7ec7b71466f31a0668fc4b53222"
 dependencies = [
- "bump-scope-core",
+ "thread_local",
 ]
-
-[[package]]
-name = "bump-scope-core"
-version = "0.0.0"
-source = "git+https://github.com/bluurryy/bump-scope?rev=45b4d32adb37147fba02b23796a266addcdc2dee#45b4d32adb37147fba02b23796a266addcdc2dee"
 
 [[package]]
 name = "bumpalo"
@@ -46,6 +41,12 @@ dependencies = [
 ]
 
 [[package]]
+name = "cfg-if"
+version = "1.0.5"
+source = "registry+https://github.com/rust-lang/crates.io-index"
+checksum = "4e7648175b45a9a48536d676f68d918270699102aa8dab5496df06904c914600"
+
+[[package]]
 name = "inspect-asm"
 version = "0.0.0"
 dependencies = [
@@ -54,4 +55,13 @@ dependencies = [
  "blink-alloc",
  "bump-scope",
  "bumpalo",
+]
+
+[[package]]
+name = "thread_local"
+version = "1.1.10"
+source = "registry+https://github.com/rust-lang/crates.io-index"
+checksum = "1ad99c4c6d32803332c548b1af0540b357b3f5fc0be8f6c6bfe8b2e6ae784070"
+dependencies = [
+ "cfg-if",
 ]
