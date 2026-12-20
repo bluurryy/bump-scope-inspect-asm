@@ -1,5 +1,5 @@
 inspect_asm::allocate::down:
-	mov rcx, qword ptr [rdi + 32]
+	mov rcx, qword ptr [rdi]
 	mov rax, qword ptr [rcx]
 	xor r8d, r8d
 	sub rax, rdx

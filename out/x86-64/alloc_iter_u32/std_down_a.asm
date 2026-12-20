@@ -19,7 +19,7 @@ inspect_asm::alloc_iter_u32::std_down_a:
 	shl rbx, 2
 	mov r14d, 4
 .LBB0_0:
-	mov rcx, qword ptr [r15 + 32]
+	mov rcx, qword ptr [r15]
 	mov eax, 4
 	cmp r14, qword ptr [rcx]
 	jne .LBB0_2
@@ -64,7 +64,7 @@ inspect_asm::alloc_iter_u32::std_down_a:
 	lea r12, [4*rdx]
 	test r14b, 3
 	jne .LBB0_8
-	mov rax, qword ptr [r15 + 32]
+	mov rax, qword ptr [r15]
 	cmp r14, qword ptr [rax]
 	je .LBB0_6
 .LBB0_5:
@@ -80,7 +80,7 @@ inspect_asm::alloc_iter_u32::std_down_a:
 	mov rsi, r14
 	mov rdx, r12
 	call qword ptr [rip + memmove@GOTPCREL]
-	mov rcx, qword ptr [r15 + 32]
+	mov rcx, qword ptr [r15]
 	mov rax, r13
 	mov qword ptr [rcx], r13
 	test rax, rax
@@ -103,7 +103,7 @@ inspect_asm::alloc_iter_u32::std_down_a:
 	mov rdx, rbp
 	jne .LBB0_3
 	jmp .LBB0_7
-	mov rcx, qword ptr [r15 + 32]
+	mov rcx, qword ptr [r15]
 	cmp r14, qword ptr [rcx]
 	jne .LBB0_10
 	add rbx, r14
@@ -113,7 +113,7 @@ inspect_asm::alloc_iter_u32::std_down_a:
 	je .LBB0_10
 	mov rsi, qword ptr [rsp + 16]
 	mov rcx, qword ptr [rsp + 24]
-	mov rcx, qword ptr [rcx + 32]
+	mov rcx, qword ptr [rcx]
 	cmp rsi, qword ptr [rcx]
 	jne .LBB0_10
 	lea rbx, [rsi + 4*rdx]

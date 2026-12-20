@@ -4,7 +4,7 @@ inspect_asm::grow::up:
 	push rbx
 	mov rbx, r9
 	lea r9, [rsi + rcx]
-	mov rax, qword ptr [rdi + 32]
+	mov rax, qword ptr [rdi]
 	mov rdx, qword ptr [rax]
 	xor r9, rdx
 	lea r10, [r8 - 1]

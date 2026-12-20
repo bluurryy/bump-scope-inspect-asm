@@ -66,7 +66,7 @@ inspect_asm::alloc_iter_u32::try_up:
 	cmp r14, rbx
 	jae .LBB0_4
 	mov rcx, qword ptr [rsp]
-	mov rdx, qword ptr [rcx + 32]
+	mov rdx, qword ptr [rcx]
 	lea rcx, [rax + 4*rbx]
 	cmp rcx, qword ptr [rdx]
 	jne .LBB0_4
@@ -92,7 +92,7 @@ inspect_asm::alloc_iter_u32::try_up:
 	mov rcx, qword ptr [rsp + 8]
 	add r15, rcx
 	mov rax, qword ptr [rsp]
-	mov rax, qword ptr [rax + 32]
+	mov rax, qword ptr [rax]
 	cmp r15, qword ptr [rax]
 	je .LBB0_7
 .LBB0_6:

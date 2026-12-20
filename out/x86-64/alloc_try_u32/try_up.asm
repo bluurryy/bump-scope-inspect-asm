@@ -8,7 +8,7 @@ inspect_asm::alloc_try_u32::try_up:
 	push rax
 	mov r15, rsi
 	mov rbx, rdi
-	mov r12, qword ptr [rsi + 32]
+	mov r12, qword ptr [rsi]
 	mov r13, qword ptr [r12]
 	lea r14, [r13 + 3]
 	and r14, -4
@@ -17,14 +17,14 @@ inspect_asm::alloc_try_u32::try_up:
 	ja .LBB0_5
 	mov qword ptr [r12], rax
 .LBB0_0:
-	mov rax, qword ptr [r15 + 32]
+	mov rax, qword ptr [r15]
 	mov rbp, qword ptr [rax]
 	call rdx
 	mov dword ptr [r14], eax
 	mov dword ptr [r14 + 4], edx
 	test al, 1
 	je .LBB0_2
-	mov rax, qword ptr [r15 + 32]
+	mov rax, qword ptr [r15]
 	mov ecx, 1
 	cmp rbp, qword ptr [rax]
 	jne .LBB0_1
@@ -33,7 +33,7 @@ inspect_asm::alloc_try_u32::try_up:
 	cmp rax, qword ptr [rip + bump_scope::chunk_types::dummy_chunk::DUMMIES@GOTPCREL]
 	je .LBB0_6
 	mov qword ptr [r12], r13
-	mov qword ptr [r15 + 32], r12
+	mov qword ptr [r15], r12
 .LBB0_1:
 	xor r14d, r14d
 	jmp .LBB0_3

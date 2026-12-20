@@ -18,7 +18,7 @@ inspect_asm::vec_map::grow:
 	jne .LBB0_2
 	xor eax, eax
 	lea rsi, [r15 + 4*rdx]
-	mov rdx, qword ptr [rcx + 32]
+	mov rdx, qword ptr [rcx]
 	cmp rsi, qword ptr [rdx]
 	jne .LBB0_1
 .LBB0_0:
@@ -96,7 +96,7 @@ inspect_asm::vec_map::grow:
 	mov r15, qword ptr [rsp + 32]
 	mov rdx, qword ptr [rsp + 40]
 	lea rsi, [r15 + 4*rdx]
-	mov rdx, qword ptr [rcx + 32]
+	mov rdx, qword ptr [rcx]
 	cmp rsi, qword ptr [rdx]
 	jne .LBB0_1
 	jmp .LBB0_0

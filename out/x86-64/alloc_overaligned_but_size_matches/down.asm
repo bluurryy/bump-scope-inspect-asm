@@ -1,6 +1,6 @@
 inspect_asm::alloc_overaligned_but_size_matches::down:
 	push rbx
-	mov rcx, qword ptr [rdi + 32]
+	mov rcx, qword ptr [rdi]
 	mov rax, qword ptr [rcx]
 	add rax, -4
 	cmp rax, qword ptr [rcx + 8]

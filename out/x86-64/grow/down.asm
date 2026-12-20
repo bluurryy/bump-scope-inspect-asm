@@ -5,7 +5,7 @@ inspect_asm::grow::down:
 	push rbx
 	push rax
 	mov rbx, r9
-	mov r15, qword ptr [rdi + 32]
+	mov r15, qword ptr [rdi]
 	mov rax, qword ptr [r15]
 	cmp rsi, rax
 	je .LBB0_2

@@ -4,7 +4,7 @@ inspect_asm::alloc_u32_slice::up_a:
 	push rbx
 	mov rbx, rdx
 	lea rdx, [4*rdx]
-	mov rax, qword ptr [rdi + 32]
+	mov rax, qword ptr [rdi]
 	mov r14, qword ptr [rax]
 	mov rcx, qword ptr [rax + 8]
 	sub rcx, r14

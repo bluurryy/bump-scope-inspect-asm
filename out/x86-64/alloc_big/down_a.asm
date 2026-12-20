@@ -1,7 +1,7 @@
 inspect_asm::alloc_big::down_a:
 	push rbx
 	mov rax, rdi
-	mov rcx, qword ptr [rdi + 32]
+	mov rcx, qword ptr [rdi]
 	mov rdx, qword ptr [rcx]
 	xor edi, edi
 	sub rdx, 512

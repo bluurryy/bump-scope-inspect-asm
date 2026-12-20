@@ -1,6 +1,6 @@
 inspect_asm::alloc_u8::up:
 	push rbx
-	mov rcx, qword ptr [rdi + 32]
+	mov rcx, qword ptr [rdi]
 	mov rax, qword ptr [rcx]
 	lea rdx, [rax + 1]
 	cmp rdx, qword ptr [rcx + 8]

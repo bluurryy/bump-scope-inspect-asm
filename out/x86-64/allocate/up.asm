@@ -1,5 +1,5 @@
 inspect_asm::allocate::up:
-	mov rcx, qword ptr [rdi + 32]
+	mov rcx, qword ptr [rdi]
 	mov r8, qword ptr [rcx]
 	dec r8
 	mov rax, rsi

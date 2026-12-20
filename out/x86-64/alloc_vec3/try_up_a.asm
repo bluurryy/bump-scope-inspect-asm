@@ -1,6 +1,6 @@
 inspect_asm::alloc_vec3::try_up_a:
 	push rbx
-	mov rcx, qword ptr [rdi + 32]
+	mov rcx, qword ptr [rdi]
 	mov rax, qword ptr [rcx]
 	lea rdx, [rax + 12]
 	cmp rdx, qword ptr [rcx + 8]

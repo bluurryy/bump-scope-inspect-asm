@@ -3,7 +3,7 @@ inspect_asm::alloc_iter_u32::exact_down:
 	push r14
 	push rbx
 	lea rbx, [4*rdx]
-	mov rax, qword ptr [rdi + 32]
+	mov rax, qword ptr [rdi]
 	mov r14, qword ptr [rax]
 	mov rcx, r14
 	sub rcx, qword ptr [rax + 8]

@@ -3,7 +3,7 @@ inspect_asm::alloc_str::try_up_a:
 	push rbx
 	push rax
 	mov rbx, rdx
-	mov rax, qword ptr [rdi + 32]
+	mov rax, qword ptr [rdi]
 	mov r14, qword ptr [rax]
 	mov rcx, qword ptr [rax + 8]
 	sub rcx, r14

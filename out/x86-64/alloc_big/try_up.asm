@@ -1,7 +1,7 @@
 inspect_asm::alloc_big::try_up:
 	push rbx
 	mov rax, rdi
-	mov rcx, qword ptr [rdi + 32]
+	mov rcx, qword ptr [rdi]
 	mov rdi, qword ptr [rcx]
 	dec rdi
 	and rdi, -512

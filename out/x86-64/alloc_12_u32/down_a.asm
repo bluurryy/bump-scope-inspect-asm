@@ -1,6 +1,6 @@
 inspect_asm::alloc_12_u32::down_a:
 	push rbx
-	mov rcx, qword ptr [rdi + 32]
+	mov rcx, qword ptr [rdi]
 	mov rax, qword ptr [rcx]
 	mov rdx, rax
 	sub rdx, qword ptr [rcx + 8]

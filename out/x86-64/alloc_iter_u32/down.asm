@@ -17,7 +17,7 @@ inspect_asm::alloc_iter_u32::down:
 	jae .LBB0_3
 .LBB0_0:
 	mov rcx, qword ptr [rsp + 24]
-	mov r14, qword ptr [rcx + 32]
+	mov r14, qword ptr [rcx]
 	cmp rax, qword ptr [r14]
 	je .LBB0_1
 	xor ebx, ebx
@@ -74,7 +74,7 @@ inspect_asm::alloc_iter_u32::down:
 	je .LBB0_5
 	mov rdx, qword ptr [rsp + 16]
 	mov rsi, qword ptr [rsp + 24]
-	mov rsi, qword ptr [rsi + 32]
+	mov rsi, qword ptr [rsi]
 	cmp rdx, qword ptr [rsi]
 	jne .LBB0_5
 	lea rcx, [rdx + 4*rcx]

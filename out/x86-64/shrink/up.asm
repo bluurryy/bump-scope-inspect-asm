@@ -3,7 +3,7 @@ inspect_asm::shrink::up:
 	test rax, rsi
 	jne .LBB0_1
 	lea rdx, [rsi + rcx]
-	mov rax, qword ptr [rdi + 32]
+	mov rax, qword ptr [rdi]
 	cmp rdx, qword ptr [rax]
 	je .LBB0_0
 	mov rax, rsi

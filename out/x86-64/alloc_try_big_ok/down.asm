@@ -9,7 +9,7 @@ inspect_asm::alloc_try_big_ok::down:
 	and rsp, -512
 	sub rsp, 2048
 	mov r14, rsi
-	mov r15, qword ptr [rsi + 32]
+	mov r15, qword ptr [rsi]
 	mov rax, qword ptr [r15]
 	xor r12d, r12d
 	mov qword ptr [rsp + 504], rax
@@ -31,7 +31,7 @@ inspect_asm::alloc_try_big_ok::down:
 	cmp dword ptr [r12], 1
 	jne .LBB0_2
 	mov r13d, dword ptr [r12 + 4]
-	mov rax, qword ptr [r14 + 32]
+	mov rax, qword ptr [r14]
 	cmp r12, qword ptr [rax]
 	jne .LBB0_1
 	mov rax, r15
@@ -40,7 +40,7 @@ inspect_asm::alloc_try_big_ok::down:
 	je .LBB0_5
 	mov rax, qword ptr [rsp + 504]
 	mov qword ptr [r15], rax
-	mov qword ptr [r14 + 32], r15
+	mov qword ptr [r14], r15
 .LBB0_1:
 	mov dword ptr [rbx + 4], r13d
 	mov eax, 1

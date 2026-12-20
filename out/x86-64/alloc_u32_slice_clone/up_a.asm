@@ -3,7 +3,7 @@ inspect_asm::alloc_u32_slice_clone::up_a:
 	push r14
 	push rbx
 	lea rbx, [4*rdx]
-	mov rax, qword ptr [rdi + 32]
+	mov rax, qword ptr [rdi]
 	mov r14, qword ptr [rax]
 	mov rcx, qword ptr [rax + 8]
 	sub rcx, r14

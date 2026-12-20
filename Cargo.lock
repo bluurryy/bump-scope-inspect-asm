@@ -26,7 +26,7 @@ dependencies = [
 [[package]]
 name = "bump-scope"
 version = "3.0.0-dev"
-source = "git+https://github.com/bluurryy/bump-scope?rev=ecc87ba77fac0ab612ca0fda544cdb9371923942#ecc87ba77fac0ab612ca0fda544cdb9371923942"
+source = "git+https://github.com/bluurryy/bump-scope?rev=bfbbb2de65b787f3282800c446ea5e034e978b45#bfbbb2de65b787f3282800c446ea5e034e978b45"
 dependencies = [
  "thread_local",
 ]

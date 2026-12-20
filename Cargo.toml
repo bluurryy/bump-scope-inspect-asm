@@ -7,5 +7,5 @@ allocator-api2 = "0.2.21"
 allocator-api2-04 = { package = "allocator-api2", version = "0.4.0" }
 blink-alloc = "0.4.0"
 # bump-scope = { path = "../bump-scope" }
-bump-scope = { git = "https://github.com/bluurryy/bump-scope", rev = "ecc87ba77fac0ab612ca0fda544cdb9371923942" }
+bump-scope = { git = "https://github.com/bluurryy/bump-scope", rev = "bfbbb2de65b787f3282800c446ea5e034e978b45" }
 bumpalo = { version = "3.20.3", features = ["allocator-api2"] }

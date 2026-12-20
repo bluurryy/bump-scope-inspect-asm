@@ -2,7 +2,7 @@ inspect_asm::shrink::down:
 	lea rax, [r8 - 1]
 	test rax, rsi
 	jne .LBB0_1
-	mov rax, qword ptr [rdi + 32]
+	mov rax, qword ptr [rdi]
 	cmp rsi, qword ptr [rax]
 	je .LBB0_0
 	mov rax, rsi
@@ -24,7 +24,7 @@ inspect_asm::shrink::down:
 	mov r14, r9
 	mov r15, r8
 	call qword ptr [rip + memmove@GOTPCREL]
-	mov rax, qword ptr [rbx + 32]
+	mov rax, qword ptr [rbx]
 	mov qword ptr [rax], r15
 	mov rsi, r15
 	mov rcx, r14

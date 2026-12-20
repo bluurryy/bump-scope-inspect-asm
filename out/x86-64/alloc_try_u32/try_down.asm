@@ -8,7 +8,7 @@ inspect_asm::alloc_try_u32::try_down:
 	push rax
 	mov r15, rsi
 	mov rbx, rdi
-	mov r12, qword ptr [rsi + 32]
+	mov r12, qword ptr [rsi]
 	mov r13, qword ptr [r12]
 	mov r14, r13
 	and r14, -4
@@ -22,7 +22,7 @@ inspect_asm::alloc_try_u32::try_down:
 	mov dword ptr [r14 + 4], edx
 	test al, 1
 	je .LBB0_2
-	mov rax, qword ptr [r15 + 32]
+	mov rax, qword ptr [r15]
 	mov ebp, 1
 	cmp r14, qword ptr [rax]
 	jne .LBB0_1
@@ -31,7 +31,7 @@ inspect_asm::alloc_try_u32::try_down:
 	cmp rax, qword ptr [rip + bump_scope::chunk_types::dummy_chunk::DUMMIES@GOTPCREL]
 	je .LBB0_6
 	mov qword ptr [r12], r13
-	mov qword ptr [r15 + 32], r12
+	mov qword ptr [r15], r12
 .LBB0_1:
 	xor r14d, r14d
 	jmp .LBB0_3
