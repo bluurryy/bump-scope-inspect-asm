@@ -363,22 +363,6 @@ pub mod alloc_iter_u32 {
         bump.alloc_iter_exact(slice.iter().copied()).into_mut()
     }
 
-    pub fn mut_up<'a>(bump: &'a mut Bump<UP_1>, slice: &[u32]) -> &'a [u32] {
-        bump.greedy_alloc_iter(slice.iter().copied()).into_mut()
-    }
-
-    pub fn mut_up_a<'a>(bump: &'a mut Bump<UP_4>, slice: &[u32]) -> &'a [u32] {
-        bump.greedy_alloc_iter(slice.iter().copied()).into_mut()
-    }
-
-    pub fn mut_down<'a>(bump: &'a mut Bump<DOWN_1>, slice: &[u32]) -> &'a [u32] {
-        bump.greedy_alloc_iter(slice.iter().copied()).into_mut()
-    }
-
-    pub fn mut_down_a<'a>(bump: &'a mut Bump<DOWN_4>, slice: &[u32]) -> &'a [u32] {
-        bump.greedy_alloc_iter(slice.iter().copied()).into_mut()
-    }
-
     pub fn try_up<'a>(bump: &'a Bump<UP_1>, slice: &[u32]) -> Option<&'a [u32]> {
         bump.try_alloc_iter(slice.iter().copied())
             .ok()
@@ -423,30 +407,6 @@ pub mod alloc_iter_u32 {
 
     pub fn try_exact_down_a<'a>(bump: &'a Bump<DOWN_4>, slice: &[u32]) -> Option<&'a [u32]> {
         bump.try_alloc_iter_exact(slice.iter().copied())
-            .ok()
-            .map(BumpAllocation::into_ref)
-    }
-
-    pub fn try_mut_up<'a>(bump: &'a mut Bump<UP_1>, slice: &[u32]) -> Option<&'a [u32]> {
-        bump.try_greedy_alloc_iter(slice.iter().copied())
-            .ok()
-            .map(BumpAllocation::into_ref)
-    }
-
-    pub fn try_mut_up_a<'a>(bump: &'a mut Bump<UP_4>, slice: &[u32]) -> Option<&'a [u32]> {
-        bump.try_greedy_alloc_iter(slice.iter().copied())
-            .ok()
-            .map(BumpAllocation::into_ref)
-    }
-
-    pub fn try_mut_down<'a>(bump: &'a mut Bump<DOWN_1>, slice: &[u32]) -> Option<&'a [u32]> {
-        bump.try_greedy_alloc_iter(slice.iter().copied())
-            .ok()
-            .map(BumpAllocation::into_ref)
-    }
-
-    pub fn try_mut_down_a<'a>(bump: &'a mut Bump<DOWN_4>, slice: &[u32]) -> Option<&'a [u32]> {
-        bump.try_greedy_alloc_iter(slice.iter().copied())
             .ok()
             .map(BumpAllocation::into_ref)
     }
@@ -499,26 +459,6 @@ pub mod alloc_fmt {
         bump.alloc_fmt(format_args!("begin{display}end")).into_ref()
     }
 
-    pub fn mut_up<'a>(bump: &'a mut Bump<UP_1>, display: &str) -> &'a str {
-        bump.greedy_alloc_fmt(format_args!("begin{display}end"))
-            .into_ref()
-    }
-
-    pub fn mut_up_a<'a>(bump: &'a mut Bump<UP_4>, display: &str) -> &'a str {
-        bump.greedy_alloc_fmt(format_args!("begin{display}end"))
-            .into_ref()
-    }
-
-    pub fn mut_down<'a>(bump: &'a mut Bump<DOWN_1>, display: &str) -> &'a str {
-        bump.greedy_alloc_fmt(format_args!("begin{display}end"))
-            .into_ref()
-    }
-
-    pub fn mut_down_a<'a>(bump: &'a mut Bump<DOWN_4>, display: &str) -> &'a str {
-        bump.greedy_alloc_fmt(format_args!("begin{display}end"))
-            .into_ref()
-    }
-
     pub fn try_up<'a>(bump: &'a Bump<UP_1>, display: &str) -> Option<&'a str> {
         bump.try_alloc_fmt(format_args!("begin{display}end"))
             .ok()
@@ -539,30 +479,6 @@ pub mod alloc_fmt {
 
     pub fn try_down_a<'a>(bump: &'a Bump<DOWN_4>, display: &str) -> Option<&'a str> {
         bump.try_alloc_fmt(format_args!("begin{display}end"))
-            .ok()
-            .map(BumpAllocation::into_ref)
-    }
-
-    pub fn try_mut_up<'a>(bump: &'a mut Bump<UP_1>, display: &str) -> Option<&'a str> {
-        bump.try_greedy_alloc_fmt(format_args!("begin{display}end"))
-            .ok()
-            .map(BumpAllocation::into_ref)
-    }
-
-    pub fn try_mut_up_a<'a>(bump: &'a mut Bump<UP_4>, display: &str) -> Option<&'a str> {
-        bump.try_greedy_alloc_fmt(format_args!("begin{display}end"))
-            .ok()
-            .map(BumpAllocation::into_ref)
-    }
-
-    pub fn try_mut_down<'a>(bump: &'a mut Bump<DOWN_1>, display: &str) -> Option<&'a str> {
-        bump.try_greedy_alloc_fmt(format_args!("begin{display}end"))
-            .ok()
-            .map(BumpAllocation::into_ref)
-    }
-
-    pub fn try_mut_down_a<'a>(bump: &'a mut Bump<DOWN_4>, display: &str) -> Option<&'a str> {
-        bump.try_greedy_alloc_fmt(format_args!("begin{display}end"))
             .ok()
             .map(BumpAllocation::into_ref)
     }

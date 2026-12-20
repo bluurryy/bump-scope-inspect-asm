@@ -41,9 +41,9 @@ inspect_asm::alloc_try_big_ok::up:
 	mov rcx, qword ptr [rsp + 504]
 	cmp rcx, qword ptr [rax]
 	jne .LBB0_1
-	cmp r15, qword ptr [rip + bump_scope::chunk_types::dummy_chunk::CONST_CONSTRUCTED_UPWARDS@GOTPCREL]
-	je .LBB0_5
-	cmp r15, qword ptr [rip + bump_scope::chunk_types::dummy_chunk::CLAIMED_UPWARDS@GOTPCREL]
+	mov rax, r15
+	and rax, -64
+	cmp rax, qword ptr [rip + bump_scope::chunk_types::dummy_chunk::DUMMIES@GOTPCREL]
 	je .LBB0_5
 	mov rax, qword ptr [rsp + 496]
 	mov qword ptr [r15], rax

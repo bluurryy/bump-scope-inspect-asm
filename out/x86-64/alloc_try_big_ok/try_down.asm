@@ -36,9 +36,9 @@ inspect_asm::alloc_try_big_ok::try_down:
 	mov r13d, 1
 	cmp r14, qword ptr [rax]
 	jne .LBB0_1
-	cmp r12, qword ptr [rip + bump_scope::chunk_types::dummy_chunk::CONST_CONSTRUCTED_DOWNWARDS@GOTPCREL]
-	je .LBB0_6
-	cmp r12, qword ptr [rip + bump_scope::chunk_types::dummy_chunk::CLAIMED_DOWNWARDS@GOTPCREL]
+	mov rax, r12
+	and rax, -64
+	cmp rax, qword ptr [rip + bump_scope::chunk_types::dummy_chunk::DUMMIES@GOTPCREL]
 	je .LBB0_6
 	mov rax, qword ptr [rsp + 504]
 	mov qword ptr [r12], rax

@@ -28,9 +28,9 @@ inspect_asm::alloc_try_u32::try_up:
 	mov ecx, 1
 	cmp rbp, qword ptr [rax]
 	jne .LBB0_1
-	cmp r12, qword ptr [rip + bump_scope::chunk_types::dummy_chunk::CONST_CONSTRUCTED_UPWARDS@GOTPCREL]
-	je .LBB0_6
-	cmp r12, qword ptr [rip + bump_scope::chunk_types::dummy_chunk::CLAIMED_UPWARDS@GOTPCREL]
+	mov rax, r12
+	and rax, -64
+	cmp rax, qword ptr [rip + bump_scope::chunk_types::dummy_chunk::DUMMIES@GOTPCREL]
 	je .LBB0_6
 	mov qword ptr [r12], r13
 	mov qword ptr [r15 + 32], r12

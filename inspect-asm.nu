@@ -212,9 +212,7 @@ def --wrapped main [
     for ty in [u32, big_ok] {
         for prefix in ["", try_] {
             $names ++= [$"alloc_try_($ty)::($prefix)up"]
-            $names ++= [$"alloc_try_($ty)::($prefix)up_mut"]
             $names ++= [$"alloc_try_($ty)::($prefix)down"]
-            $names ++= [$"alloc_try_($ty)::($prefix)down_mut"]
             $names ++= [$"alloc_try_($ty)::($prefix)bumpalo"]
         }
     }
@@ -224,7 +222,7 @@ def --wrapped main [
     }
 
     for try in ["", try_] {
-        for prefix in ["", exact_, mut_, std_] {
+        for prefix in ["", exact_, std_] {
             $names ++= [$"alloc_iter_u32::($try)($prefix)up"]
             $names ++= [$"alloc_iter_u32::($try)($prefix)up_a"]
             $names ++= [$"alloc_iter_u32::($try)($prefix)down"]
@@ -235,12 +233,10 @@ def --wrapped main [
     $names ++= [$"alloc_iter_u32::bumpalo"]
 
     for try in ["", try_] {
-        for $mut in ["", mut_] {
-            $names ++= [$"alloc_fmt::($try)($mut)up"]
-            $names ++= [$"alloc_fmt::($try)($mut)up_a"]
-            $names ++= [$"alloc_fmt::($try)($mut)down"]
-            $names ++= [$"alloc_fmt::($try)($mut)down_a"]
-        }
+        $names ++= [$"alloc_fmt::($try)up"]
+        $names ++= [$"alloc_fmt::($try)up_a"]
+        $names ++= [$"alloc_fmt::($try)down"]
+        $names ++= [$"alloc_fmt::($try)down_a"]
     }
 
     for try in ["", try_] {
