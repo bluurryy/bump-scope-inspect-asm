@@ -11,7 +11,7 @@ inspect_asm::alloc_iter_u32::try_up_a:
 	mov qword ptr [rsp + 48], rdi
 	mov qword ptr [rsp + 56], 0
 	test rdx, rdx
-	je .LBB0_4
+	je .LBB0_3
 	mov qword ptr [rsp], rdi
 	shl rdx, 2
 	lea rbp, [rdx - 4]
@@ -55,7 +55,7 @@ inspect_asm::alloc_iter_u32::try_up_a:
 	mov rdx, rbx
 	call <alloc::raw_vec::RawVecInner<&bump_scope::bump::Bump<0xae500000000000000000000000000000>>>::finish_grow
 	cmp byte ptr [rsp + 64], 0
-	jne .LBB0_6
+	jne .LBB0_5
 	mov rax, qword ptr [rsp + 72]
 	mov qword ptr [rsp + 40], rax
 	mov qword ptr [rsp + 32], rbx
@@ -64,22 +64,21 @@ inspect_asm::alloc_iter_u32::try_up_a:
 	jmp .LBB0_0
 .LBB0_2:
 	cmp r14, rbx
-	jae .LBB0_5
+	jae .LBB0_4
 	mov rcx, qword ptr [rsp]
 	mov rdx, qword ptr [rcx]
 	lea rcx, [rax + 4*rbx]
 	cmp rcx, qword ptr [rdx]
-	jne .LBB0_5
+	jne .LBB0_4
 	lea rcx, [rax + r15]
 	add rcx, 3
-.LBB0_3:
 	and rcx, -4
 	mov qword ptr [rdx], rcx
-	jmp .LBB0_5
-.LBB0_4:
+	jmp .LBB0_4
+.LBB0_3:
 	mov eax, 4
 	xor r14d, r14d
-.LBB0_5:
+.LBB0_4:
 	mov rdx, r14
 	add rsp, 88
 	pop rbx
@@ -89,19 +88,21 @@ inspect_asm::alloc_iter_u32::try_up_a:
 	pop r15
 	pop rbp
 	ret
-.LBB0_6:
+.LBB0_5:
 	test r15, r15
-	je .LBB0_7
+	je .LBB0_6
 	mov rcx, qword ptr [rsp + 8]
 	add r15, rcx
 	mov rax, qword ptr [rsp]
-	mov rdx, qword ptr [rax]
-	cmp r15, qword ptr [rdx]
-	je .LBB0_8
+	mov rax, qword ptr [rax]
+	cmp r15, qword ptr [rax]
+	je .LBB0_7
+.LBB0_6:
+	xor eax, eax
+	jmp .LBB0_4
 .LBB0_7:
-	xor eax, eax
-	jmp .LBB0_5
-.LBB0_8:
 	add rcx, 3
+	and rcx, -4
+	mov qword ptr [rax], rcx
 	xor eax, eax
-	jmp .LBB0_3
+	jmp .LBB0_4

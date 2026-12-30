@@ -1,7 +1,9 @@
 inspect_asm::grow::up:
 	push r15
 	push r14
+	push r12
 	push rbx
+	push rax
 	mov rbx, r9
 	lea r9, [rsi + rcx]
 	mov rax, qword ptr [rdi]
@@ -17,6 +19,7 @@ inspect_asm::grow::up:
 	ja .LBB0_4
 	lea rcx, [rbx + rsi]
 	mov qword ptr [rax], rcx
+	mov r14, rsi
 	jmp .LBB0_3
 .LBB0_0:
 	dec rdx
@@ -36,26 +39,27 @@ inspect_asm::grow::up:
 	mov rdx, rcx
 .LBB0_2:
 	call qword ptr [rip + memcpy@GOTPCREL]
-	mov rsi, r14
 .LBB0_3:
-	mov rax, rsi
+	mov rax, r14
 	mov rdx, rbx
+	add rsp, 8
 	pop rbx
+	pop r12
 	pop r14
 	pop r15
 	ret
 .LBB0_4:
-	mov r14, rcx
-	mov r15, rsi
+	mov r15, rcx
+	mov r12, rsi
 	mov rsi, r8
 	mov rdx, rbx
 	call qword ptr [rip + <bump_scope::bump::Bump<0x8e500000000000000000000000000000>>::alloc_in_another_chunk::<core::alloc::AllocError>@GOTPCREL]
 	test rax, rax
 	je .LBB0_6
-	mov rdi, rax
-	mov rsi, r15
-	mov rdx, r14
 	mov r14, rax
+	mov rdi, rax
+	mov rsi, r12
+	mov rdx, r15
 	jmp .LBB0_2
 .LBB0_5:
 	mov r14, rsi
@@ -69,5 +73,5 @@ inspect_asm::grow::up:
 	test rax, rax
 	jne .LBB0_1
 .LBB0_6:
-	xor esi, esi
+	xor r14d, r14d
 	jmp .LBB0_3

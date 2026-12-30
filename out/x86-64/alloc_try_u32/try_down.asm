@@ -55,7 +55,7 @@ inspect_asm::alloc_try_u32::try_down:
 .LBB0_5:
 	mov rdi, r15
 	mov r14, rdx
-	call qword ptr [rip + <bump_scope::bump::Bump<0x86500000000000000000000000000000>>::alloc_sized_in_another_chunk::<core::alloc::AllocError, core::result::Result<u32, u32>>@GOTPCREL]
+	call qword ptr [rip + <bump_scope::bump::Bump<0x86500000000000000000000000000000>>::alloc_sized_in_another_chunk::<core::alloc::AllocError, core::mem::maybe_uninit::MaybeUninit<core::result::Result<u32, u32>>>@GOTPCREL]
 	mov rdx, r14
 	mov r14, rax
 	test rax, rax

@@ -60,47 +60,55 @@ inspect_asm::alloc_iter_u32::std_up:
 	je .LBB0_0
 	lea r12, [4*rdx]
 	test bl, 3
-	jne .LBB0_6
-	add r14, rbx
+	jne .LBB0_8
+	lea rcx, [rbx + r14]
 	mov rax, qword ptr [r15]
-	cmp r14, qword ptr [rax]
-	jne .LBB0_5
-	add r12, rbx
-	mov qword ptr [rax], r12
+	cmp rcx, qword ptr [rax]
+	je .LBB0_6
 .LBB0_5:
 	mov rax, rbx
 	jmp .LBB0_3
 .LBB0_6:
+	mov r13, rdx
+	lea rcx, [r12 + rbx]
+	mov qword ptr [rax], rcx
+	mov rax, rbx
+	test rax, rax
+	mov rdx, r13
+	jne .LBB0_3
+.LBB0_7:
+	mov edi, 4
+	mov rsi, r12
+	call qword ptr [rip + alloc::raw_vec::handle_error@GOTPCREL]
+	ud2
+.LBB0_8:
+	mov r13, rdx
 	mov r8d, 4
 	mov rdi, r15
 	mov rsi, rbx
 	mov rcx, r14
 	mov r9, r12
-	mov r13, rdx
 	call qword ptr [rip + bump_scope::allocator_impl::shrink::shrink_unfit::<0x8e500000000000000000000000000000, alloc::alloc::Global>@GOTPCREL]
-	mov rdx, r13
 	test rax, rax
+	mov rdx, r13
 	jne .LBB0_3
-	mov edi, 4
-	mov rsi, r12
-	call qword ptr [rip + alloc::raw_vec::handle_error@GOTPCREL]
-	ud2
+	jmp .LBB0_7
 	add r14, rbx
 	mov rcx, qword ptr [r15]
 	cmp r14, qword ptr [rcx]
-	je .LBB0_7
-	jmp .LBB0_8
+	je .LBB0_9
+	jmp .LBB0_10
 	mov rcx, qword ptr [rsp]
 	test rcx, rcx
-	je .LBB0_8
+	je .LBB0_10
 	mov rbx, qword ptr [rsp + 8]
 	mov rdx, qword ptr [rsp + 16]
 	lea rsi, [rbx + 4*rcx]
 	mov rcx, qword ptr [rdx]
 	cmp rsi, qword ptr [rcx]
-	jne .LBB0_8
-.LBB0_7:
+	jne .LBB0_10
+.LBB0_9:
 	mov qword ptr [rcx], rbx
-.LBB0_8:
+.LBB0_10:
 	mov rdi, rax
 	call _Unwind_Resume@PLT

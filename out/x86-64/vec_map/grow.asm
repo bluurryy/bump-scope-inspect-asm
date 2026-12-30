@@ -1,61 +1,66 @@
 inspect_asm::vec_map::grow:
 	push r15
 	push r14
+	push r12
 	push rbx
-	sub rsp, 48
+	sub rsp, 40
 	mov rbx, rdi
-	mov rdx, qword ptr [rsi]
+	mov r12, qword ptr [rsi]
 	mov r15, qword ptr [rsi + 8]
-	mov rcx, qword ptr [rsi + 16]
+	mov rdx, qword ptr [rsi + 16]
 	mov r14, qword ptr [rsi + 24]
-	mov qword ptr [rsp], 0
-	mov qword ptr [rsp + 8], 8
-	mov qword ptr [rsp + 16], rcx
-	mov qword ptr [rsp + 24], 0
-	mov qword ptr [rsp + 32], r15
-	mov qword ptr [rsp + 40], rdx
+	mov qword ptr [rsp], rdx
+	mov qword ptr [rsp + 8], 0
+	mov qword ptr [rsp + 16], 8
+	mov rax, rsp
+	mov qword ptr [rsp + 24], rax
+	mov qword ptr [rsp + 32], 0
 	test r14, r14
 	jne .LBB0_2
+	mov ecx, 8
 	xor eax, eax
-	lea rsi, [r15 + 4*rdx]
-	mov rdx, qword ptr [rcx]
-	cmp rsi, qword ptr [rdx]
-	jne .LBB0_1
+	test r12, r12
+	je .LBB0_1
 .LBB0_0:
-	mov qword ptr [rdx], r15
+	lea rdi, [r15 + 4*r12]
+	mov rsi, qword ptr [rdx]
+	cmp rdi, qword ptr [rsi]
+	jne .LBB0_1
+	mov qword ptr [rsi], r15
+	mov rdx, qword ptr [rsp]
 .LBB0_1:
-	movups xmm0, xmmword ptr [rsp]
-	movups xmmword ptr [rbx], xmm0
-	mov qword ptr [rbx + 16], rcx
+	mov rsi, qword ptr [rsp + 8]
+	mov qword ptr [rbx], rsi
+	mov qword ptr [rbx + 8], rcx
+	mov qword ptr [rbx + 16], rdx
 	mov qword ptr [rbx + 24], rax
 	mov rax, rbx
-	add rsp, 48
+	add rsp, 40
 	pop rbx
+	pop r12
 	pop r14
 	pop r15
 	ret
 .LBB0_2:
-	mov rdi, rsp
-	mov ecx, 8
-	mov r8d, 8
+	lea rdi, [rsp + 8]
 	xor esi, esi
 	mov rdx, r14
-	call <alloc::raw_vec::RawVecInner<_>>::reserve::do_reserve_and_handle::<&bump_scope::bump::Bump<0x8e500000000000000000000000000000>>
+	call <alloc::raw_vec::RawVecInner<_>>::reserve::do_reserve_and_handle::<&&bump_scope::bump::Bump<0x8e500000000000000000000000000000>>
 	lea rdi, [4*r14]
-	lea rcx, [r15 + 4*r14]
-	mov rdx, qword ptr [rsp + 8]
-	mov rax, qword ptr [rsp + 24]
+	lea rdx, [r15 + 4*r14]
+	mov rcx, qword ptr [rsp + 16]
+	mov rax, qword ptr [rsp + 32]
 	add rdi, -4
 	cmp rdi, 92
 	jae .LBB0_3
 	mov rsi, r15
 	jmp .LBB0_6
 .LBB0_3:
-	lea rsi, [rdx + 8*rax]
-	cmp rsi, rcx
+	lea rsi, [rcx + 8*rax]
+	cmp rsi, rdx
 	jae .LBB0_4
 	add r14, rax
-	lea rsi, [rdx + 8*r14]
+	lea rsi, [rcx + 8*r14]
 	cmp r15, rsi
 	jae .LBB0_4
 	mov rsi, r15
@@ -68,7 +73,7 @@ inspect_asm::vec_map::grow:
 	and r8, -4
 	add rax, r8
 	lea rsi, [r15 + 4*r8]
-	add r9, rdx
+	add r9, rcx
 	add r9, 16
 	xor r10d, r10d
 	xorps xmm0, xmm0
@@ -87,21 +92,35 @@ inspect_asm::vec_map::grow:
 .LBB0_6:
 	mov edi, dword ptr [rsi]
 	add rsi, 4
-	mov qword ptr [rdx + 8*rax], rdi
+	mov qword ptr [rcx + 8*rax], rdi
 	inc rax
-	cmp rsi, rcx
+	cmp rsi, rdx
 	jne .LBB0_6
 .LBB0_7:
+	mov rdx, qword ptr [rsp]
+	test r12, r12
+	jne .LBB0_0
+	jmp .LBB0_1
+	test r12, r12
+	je .LBB0_8
+	mov rcx, qword ptr [rsp]
+	lea rdx, [r15 + 4*r12]
+	mov rcx, qword ptr [rcx]
+	cmp rdx, qword ptr [rcx]
+	jne .LBB0_8
+	mov qword ptr [rcx], r15
+.LBB0_8:
+	mov rdx, qword ptr [rsp + 8]
+	test rdx, rdx
+	je .LBB0_9
 	mov rcx, qword ptr [rsp + 16]
-	mov r15, qword ptr [rsp + 32]
-	mov rdx, qword ptr [rsp + 40]
-	lea rsi, [r15 + 4*rdx]
-	mov rdx, qword ptr [rcx]
-	cmp rsi, qword ptr [rdx]
-	jne .LBB0_1
-	jmp .LBB0_0
-	mov rbx, rax
-	mov rdi, rsp
-	call core::ptr::drop_glue::<bump_scope::extra::map::vec_map_fallback::DropGuard<u32, u64, &bump_scope::bump::Bump<0x8e500000000000000000000000000000>>>
-	mov rdi, rbx
+	mov rsi, qword ptr [rsp + 24]
+	mov rsi, qword ptr [rsi]
+	lea rdi, [rcx + 8*rdx]
+	mov rdx, qword ptr [rsi]
+	cmp rdi, qword ptr [rdx]
+	jne .LBB0_9
+	mov qword ptr [rdx], rcx
+.LBB0_9:
+	mov rdi, rax
 	call _Unwind_Resume@PLT

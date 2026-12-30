@@ -17,45 +17,45 @@ inspect_asm::alloc_fmt::try_up_a:
 	call qword ptr [rip + core::fmt::write@GOTPCREL]
 	test al, al
 	je .LBB0_1
-	mov rax, qword ptr [rsp + 8]
-	test rax, rax
+	mov rcx, qword ptr [rsp + 8]
+	test rcx, rcx
 	je .LBB0_0
-	mov rsi, qword ptr [rsp + 16]
-	mov rcx, qword ptr [rsp + 24]
-	add rax, rsi
-	mov rcx, qword ptr [rcx]
-	cmp rax, qword ptr [rcx]
+	mov rax, qword ptr [rsp + 16]
+	mov rdx, qword ptr [rsp + 24]
+	add rcx, rax
+	mov rdx, qword ptr [rdx]
+	cmp rcx, qword ptr [rdx]
 	je .LBB0_3
 .LBB0_0:
 	xor eax, eax
 	add rsp, 72
 	ret
 .LBB0_1:
-	mov rsi, qword ptr [rsp + 8]
+	mov rcx, qword ptr [rsp + 8]
 	mov rax, qword ptr [rsp + 16]
 	mov rdx, qword ptr [rsp + 32]
-	cmp rdx, rsi
+	cmp rdx, rcx
 	jae .LBB0_2
-	mov rcx, qword ptr [rsp + 24]
-	mov rcx, qword ptr [rcx]
-	add rsi, rax
-	cmp rsi, qword ptr [rcx]
+	mov rsi, qword ptr [rsp + 24]
+	mov rsi, qword ptr [rsi]
+	add rcx, rax
+	cmp rcx, qword ptr [rsi]
 	je .LBB0_4
 .LBB0_2:
 	add rsp, 72
 	ret
 .LBB0_3:
-	add rsi, 3
+	add rax, 3
+	and rax, -4
+	mov qword ptr [rdx], rax
 	xor eax, eax
-	and rsi, -4
-	mov qword ptr [rcx], rsi
 	add rsp, 72
 	ret
 .LBB0_4:
-	lea rsi, [rax + rdx]
-	add rsi, 3
-	and rsi, -4
-	mov qword ptr [rcx], rsi
+	lea rcx, [rax + rdx]
+	add rcx, 3
+	and rcx, -4
+	mov qword ptr [rsi], rcx
 	add rsp, 72
 	ret
 	mov rdx, qword ptr [rsp + 8]
